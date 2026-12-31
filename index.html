@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Quang Huy portfolio</title>
+<link rel="icon" href="img/fx-5.png">
+<meta name="claude:search" content="A creative marketing portfolio for a multimedia communication graduate, laid out as a vertical scroll of minimal magazine-style slides: cover, table of contents, intro, what I do, education, experience, six project case studies, awards and contact. Each slide pairs a thin lowercase word with a bold uppercase word, scattered photo blocks, small text columns and a pale colour band behind the photos, in cobalt blue and cream with citron accents. Also known as a lookbook-style or minimal brand portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: minimal lookbook deck — thin lowercase word over a bold uppercase word, airy grid, photo blocks on a pale band. Palette kept: Cobalt #134091 · Citron #F7E13F · Vintage Page #EFE3D5. */
+:root{color-scheme:light;--co:#134091;--bd:#0b2558;--ci:#f7e13f;--pa:#efe3d5;--sl:#fcf9f4;--ink:#13234a;--mut:#5d6684;--nav:66px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 12px)}
+body{margin:0;background:var(--bd);color:var(--ink);font:400 15px/1.7 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2{margin:0;font-family:Montserrat,sans-serif;color:var(--co);line-height:.95}
+.tt{display:block}
+.tt i{display:block;font-style:normal;font-weight:300;font-size:clamp(30px,4.4vw,58px);letter-spacing:.06em;text-transform:lowercase}
+.tt b{display:block;font-weight:800;font-size:clamp(36px,5.4vw,72px);text-transform:uppercase;letter-spacing:.01em}
+.deck{padding:clamp(14px,2.4vw,30px) max(3vw,12px) 40px;display:grid;gap:clamp(16px,2.2vw,28px)}
+.pg{position:relative;overflow:hidden;min-height:min(calc(100svh - var(--nav) - 44px),720px);max-width:1280px;width:100%;margin-inline:auto;background:var(--sl);display:flex;flex-direction:column;container-type:inline-size}
+.in{flex:1;position:relative;padding:clamp(24px,4.4cqw,64px)}
+.band{position:absolute;top:0;bottom:0;background:var(--pa)}
+.ph{background:repeating-linear-gradient(135deg,#e5dccf 0 12px,#ddd2c3 12px 24px);color:#6a5a46;display:grid;place-items:center;text-align:center;font-size:12px;padding:8px;position:relative}
+.sm{font-size:12px;line-height:1.55;color:var(--mut)}
+.sm b{display:block;color:var(--co);font-weight:700;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+.lab{font-weight:700;font-size:13px;color:var(--co);margin:0 0 6px}
+.txt p{margin:0 0 10px;font-size:14px}
+.pn{position:absolute;right:clamp(16px,2.4cqw,30px);bottom:clamp(12px,1.8cqw,22px);font:600 11px Montserrat;color:var(--mut);letter-spacing:.1em}
+
+/* ── decor: gradient orbs + sparkles ── */
+.pg>.in{z-index:2}
+.orb{position:absolute;z-index:1;pointer-events:none;width:clamp(240px,36cqw,460px);aspect-ratio:1;border-radius:50%;filter:blur(14px);opacity:.62}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:url("img/fx-0.png");mix-blend-mode:multiply;opacity:.45;-webkit-mask:radial-gradient(circle,#000 40%,transparent 70%);mask:radial-gradient(circle,#000 40%,transparent 70%)}
+.o1{background:radial-gradient(circle,#f7e13f 0 13%,#5b86c8 34%,#4f7cc2 48%,#f6ead4 64%,rgba(252,249,244,0) 71%)}
+.o2{background:radial-gradient(circle,#f7e13f 0 10%,#1c4fa3 26%,#134091 50%,#f3e6cd 64%,rgba(252,249,244,0) 71%)}
+.o3{background:radial-gradient(circle at 58% 48%,#f7e13f 0 14%,#efe3c6 40%,rgba(252,249,244,0) 70%),radial-gradient(circle at 34% 50%,#5b86c8 0 26%,rgba(91,134,200,0) 52%)}
+.o5{background:radial-gradient(circle,#f7e13f 0 12%,#4f82cc 22%,#3a6fbf 34%,#5a8ad0 44%,#f6ead4 62%,rgba(252,249,244,0) 71%)}
+.o6{background:radial-gradient(circle at 36% 32%,#f7e13f 0 16%,rgba(247,225,63,0) 36%),radial-gradient(circle at 64% 70%,#134091 0 22%,#4f7cc2 36%,rgba(79,124,194,0) 56%),radial-gradient(circle,#f6ead4 0 55%,rgba(252,249,244,0) 70%)}
+.spk{position:absolute;z-index:1;pointer-events:none;fill:var(--co);width:var(--s,64px);height:var(--s,64px);animation:spin 16s linear infinite}
+.spk.c{fill:var(--ci)}
+.spk.tw{animation:tw 3.6s ease-in-out infinite}
+@keyframes spin{to{rotate:360deg}}
+@keyframes tw{0%,100%{scale:1;opacity:1}50%{scale:.55;opacity:.55}}
+.pn{display:inline-flex;align-items:center;gap:6px;z-index:3}
+.pn svg{width:11px;height:11px;fill:var(--co)}
+.deck{position:relative}
+.stitch{position:absolute;z-index:3;width:34px;height:34px;margin:-17px 0 0 -17px;fill:var(--ci);pointer-events:none;filter:drop-shadow(0 0 0 var(--bd));animation:spin 10s linear infinite}
+.pj .gt,.pj .kvf,.pj .ttb,.pj .alb,.aw .fr,.pj .txt,.pj .th,.pj .meta{position:relative;z-index:1}
+
+/* ── decor v2 ── */
+.grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background:url("img/fx-1.png")}
+.dotf{position:absolute;z-index:1;pointer-events:none;width:48%;height:62%;background:radial-gradient(circle,rgba(19,64,145,.22) 1.3px,transparent 1.8px) 0 0/20px 20px;-webkit-mask:radial-gradient(circle at var(--mx) var(--my),#000 0,rgba(0,0,0,.5) 35%,transparent 70%);mask:radial-gradient(circle at var(--mx) var(--my),#000 0,rgba(0,0,0,.5) 35%,transparent 70%)}
+.ghn{position:absolute;z-index:1;pointer-events:none;font:800 clamp(110px,17cqw,240px)/1 Montserrat,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(19,64,145,.08);letter-spacing:-.04em;translate:0 var(--gy,0px)}
+.orbw{position:absolute;z-index:1;pointer-events:none;width:clamp(240px,36cqw,460px);aspect-ratio:1;translate:0 var(--py,0px);transition:translate .2s linear}
+.orbw .orb{position:absolute;inset:0;width:auto;z-index:auto}
+.orbit{position:absolute;inset:-6% -18%;border:1.5px dashed rgba(19,64,145,.28);border-radius:50%;rotate:-18deg}
+.orbit::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--ci);box-shadow:0 0 0 3px var(--sl),0 0 0 4.5px var(--co);offset-path:ellipse(50% 50% at 50% 50%);animation:orb 18s linear infinite}
+@supports not (offset-path:ellipse(50% 50%)){.orbit::after{left:50%;top:-6px}}
+@keyframes orb{from{offset-distance:0%}to{offset-distance:100%}}
+/* marquee ribbons between pages */
+.rib{max-width:1280px;width:100%;margin-inline:auto;overflow:hidden;background:var(--ci);color:var(--co);rotate:-1.2deg;border-block:2px solid var(--co);position:relative;z-index:4}
+.rib.b{background:var(--co);color:var(--ci);rotate:1deg;border-color:var(--ci)}
+.rib .tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.rib.b .tr{animation-direction:reverse}
+.rib span{display:inline-flex;align-items:center;gap:18px;padding:11px 9px;font:800 clamp(13px,1.4vw,17px)/1 Montserrat;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.rib svg{width:16px;height:16px;fill:currentColor;flex:none}
+.rib:hover .tr{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* scroll progress */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;z-index:60;background:var(--ci);transform-origin:0 50%;scale:var(--p,0) 1;pointer-events:none}
+/* reveal */
+.js .rvl{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rvl.shw{opacity:1;transform:none}
+.js .tt b{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1) .15s}
+.js .pg.seen .tt b{clip-path:inset(-20% -100vw -20% 0)}
+/* hover micro-interactions */
+.kp div,.kpx div{transition:translate .25s,box-shadow .25s}
+.kp div:hover{translate:0 -3px}
+.kpx div:hover{translate:0 -3px;box-shadow:0 6px 0 var(--ci)}
+.exp .rows a{transition:background .25s}
+.exp .rows a:hover{background:linear-gradient(90deg,rgba(247,225,63,.18),transparent 70%)}
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:90;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--co);border-radius:50%;pointer-events:none;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s,opacity .3s;opacity:0;display:grid;place-items:center}
+.cur svg{width:14px;height:14px;fill:var(--co);scale:0;transition:scale .25s}
+.cur.on{opacity:1}
+.cur.hv{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(247,225,63,.45);border-color:transparent}
+.cur.hv svg{scale:1}
+@media (pointer:coarse){.cur{display:none}}
+
+#climax .gal2 .hero{aspect-ratio:16/9}
+#climax .gal2 .row3 .sm{aspect-ratio:16/10}
+
+/* ── cover v2: scrapbook stamp ── */
+.cv2{background:#134091 url(img/bg-cover.png) center/cover!important;image-rendering:pixelated}
+
+.cv2 .stage>*{image-rendering:auto}
+.cv2 .tag{color:var(--sl)!important;opacity:.85}
+.cv2 .in{display:flex!important;align-items:center;padding:clamp(18px,3cqw,40px)!important}
+.cv2 .stage{position:relative;width:100%;aspect-ratio:16/8.4;max-height:calc(100svh - var(--nav) - 80px);min-height:420px;margin-inline:auto}
+.cv2 .stamp{position:absolute;left:23%;top:13%;width:54%;height:76%;rotate:-2.2deg;background:radial-gradient(circle at 11px 11px,transparent 6.5px,var(--sl) 7px) -11px -11px/22px 22px;filter:drop-shadow(10px 14px 0 rgba(4,14,44,.35))}
+.cv2 .face{position:absolute;inset:11px;background:var(--sl) radial-gradient(circle,rgba(19,64,145,.13) 1.2px,transparent 1.7px) 0 0/16px 16px}
+.cv2 .face::after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(19,64,145,.25);pointer-events:none}
+.cv2 h1{position:absolute;left:4%;bottom:5%;margin:0;color:var(--co)}
+.cv2 h1 i{display:block;font-style:normal;font-weight:300;font-size:min(6.6cqw,88px);line-height:.9;letter-spacing:.03em}
+.cv2 h1 b{display:block;font-weight:800;font-size:min(10.4cqw,138px);line-height:.88;letter-spacing:-.02em}
+.cv2 h1 b em{font-style:normal;color:var(--ci);-webkit-text-stroke:2px var(--co);paint-order:stroke fill}
+.cv2 .yr{position:absolute;right:5%;bottom:9%;font:800 italic min(2.6cqw,34px)/1 Montserrat;color:var(--co);rotate:-6deg;background:var(--ci);padding:4px 10px 5px;box-shadow:3px 3px 0 var(--co)}
+.cv2 .note{position:absolute;left:12%;top:3%;width:25%;height:43%;rotate:-5deg;z-index:3;filter:drop-shadow(5px 7px 0 rgba(4,14,44,.28))}
+.cv2 .paper{position:absolute;inset:0;background:#fbf8f1 repeating-linear-gradient(180deg,transparent 0 calc(var(--lh) - 1px),rgba(19,64,145,.22) calc(var(--lh) - 1px) var(--lh)) 0 var(--lt)/100% 100%;--lh:min(2.3cqw,30px);--lt:min(2.6cqw,34px);padding:min(2.3cqw,30px) 8% 0 14%}
+.cv2 .hi{margin:0 0 var(--lh);font:800 min(1.35cqw,17px)/var(--lh) Montserrat;color:var(--co);text-transform:uppercase;letter-spacing:.04em}
+.cv2 .note ul{list-style:none;margin:0;padding:0}
+.cv2 .note li{font:600 min(1.2cqw,15px)/var(--lh) Montserrat;color:#26355f;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.cv2 .note li::before{content:"✦ ";color:var(--co);font-size:.8em}
+.cv2 .pin{position:absolute;right:16%;top:-7%;width:min(2cqw,26px);rotate:16deg}
+.cv2 .pst{position:absolute;left:40%;top:9%;width:9%;aspect-ratio:4/5;rotate:7deg;z-index:4;background:radial-gradient(circle at 6px 6px,transparent 3.5px,var(--ci) 4px) -6px -6px/12px 12px;filter:drop-shadow(3px 4px 0 rgba(4,14,44,.3))}
+.cv2 .pf{position:absolute;inset:6px;background:var(--ci);border:1.5px solid var(--co);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;color:var(--co);text-align:center}
+.cv2 .pf svg{width:42%;aspect-ratio:1;fill:var(--co)}
+.cv2 .pf b{font:800 min(.9cqw,11px)/1 Montserrat;letter-spacing:.08em}
+.cv2 .pf span{font:600 min(.7cqw,9px)/1 Montserrat;letter-spacing:.08em}
+.cv2 .polar{position:absolute;left:58%;top:6%;width:19%;margin:0;rotate:5deg;z-index:3;background:#fff;padding:3.5% 3.5% 0;box-shadow:8px 10px 0 rgba(4,14,44,.32)}
+.cv2 .polar .ph{aspect-ratio:711/820;background:linear-gradient(180deg,#e3e8f3,#c9d4ec);overflow:hidden;position:relative}
+.cv2 .polar img{position:absolute;left:50%;bottom:0;translate:-50% 0;height:100%;width:auto;max-width:none}
+.cv2 .polar figcaption{white-space:nowrap;font:400 min(1.9cqw,25px)/1 "Great Vibes",cursive;color:var(--co);text-align:center;padding:6% 0 8%}
+.cv2 .clip{position:absolute;left:30%;top:-11%;width:min(2.3cqw,30px);rotate:-8deg;z-index:2}
+.cv2 .tape{position:absolute;left:44%;top:87%;z-index:4;margin:0;max-width:none!important;border:0!important;background:rgba(247,225,63,.92);color:var(--co)!important;font:600 min(1.45cqw,18px)/1.3 Montserrat!important;letter-spacing:.02em;padding:9px 18px!important;rotate:-1.6deg;box-shadow:4px 4px 0 rgba(4,14,44,.35);-webkit-mask:linear-gradient(90deg,transparent 0,#000 6px,#000 calc(100% - 6px),transparent 100%);mask:linear-gradient(90deg,transparent 0,#000 6px,#000 calc(100% - 6px),transparent 100%)}
+.cv2 .stamp,.cv2 .note,.cv2 .polar,.cv2 .pst,.cv2 .tape{transition:rotate .5s cubic-bezier(.2,.7,.2,1),translate .5s cubic-bezier(.2,.7,.2,1)}
+.cv2 .polar:hover{rotate:1deg;translate:0 -6px}.cv2 .note:hover{rotate:-2deg}.cv2 .pst:hover{rotate:-4deg}
+.cv2 .pn{color:var(--sl)}.cv2 .pn svg{fill:var(--ci)}
+@container (max-width:700px){
+ .cv2 .stage{aspect-ratio:3/3.6;max-height:none;min-height:0;margin-top:22px}.cv2 .tag{display:none}
+ .cv2 .stamp{left:3%;top:36%;width:94%;height:50%}
+ .cv2 h1 i{font-size:11cqw}.cv2 h1 b{font-size:17cqw}.cv2 .yr{font-size:5cqw;bottom:7%;right:5%}
+ .cv2 .note{left:2%;top:3%;width:58%;height:auto}.cv2 .note .paper{position:relative;inset:auto;padding-bottom:4.6cqw!important}
+ .cv2 .paper{--lh:4.6cqw;--lt:5.2cqw;padding:4.6cqw 5% 0 13%}.cv2 .hi{font-size:3.1cqw}.cv2 .note li{font-size:2.6cqw;white-space:normal}.cv2 .pin{width:4cqw}
+ .cv2 .polar{left:58%;top:2%;width:39%}.cv2 .polar figcaption{font-size:5.5cqw}.cv2 .clip{width:5cqw}
+ .cv2 .pst{left:44%;top:24%;width:15%}.cv2 .pf b{font-size:2cqw}.cv2 .pf span{font-size:1.6cqw}
+ .cv2 .tape{left:4%;right:4%;top:89%;font-size:3.3cqw!important;text-align:center}
+}
+
+/* ── backgrounds v3 ── */
+.bgx{position:absolute;inset:0;z-index:1;pointer-events:none}
+.bg-crum{background:url(img/bg-crumple-l.webp) center/cover;mix-blend-mode:multiply;opacity:.55}
+.cv2 .bg-crum{background-image:url(img/bg-crumple.webp?v=2);mix-blend-mode:overlay;opacity:1}
+.bg-grad{background:url(img/bg-grad.webp) center/cover;opacity:.38}
+.bg-grad::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,246,238,.55),transparent 45%,rgba(250,246,238,.35))}
+.vt{position:absolute;z-index:1;pointer-events:none;top:50%;translate:0 -50%;writing-mode:vertical-rl;rotate:180deg;display:flex;gap:.04em;font:800 clamp(46px,6.4cqw,92px)/.86 Montserrat,sans-serif;letter-spacing:-.01em;white-space:nowrap;text-transform:uppercase}
+.vt .o{color:transparent;-webkit-text-stroke:1.6px rgba(19,64,145,.3)}
+.vt .s{color:rgba(247,225,63,.75);-webkit-text-stroke:1.2px rgba(19,64,145,.18)}
+.vt.r{right:1.2%}.vt.l{left:1.2%}
+@container (max-width:700px){.vt{font-size:13cqw;opacity:.5}}
+#top.cv2 .tag{color:var(--co)!important;opacity:1;background:#fff;padding:5px 10px;box-shadow:3px 3px 0 var(--co)}
+#top.cv2 .pn{color:var(--co)!important;background:#fff;padding:4px 8px}#top.cv2 .pn svg{fill:var(--co)!important}
+#top.cv2 .stamp{filter:drop-shadow(10px 12px 0 rgba(4,14,44,.4))}
+
+/* cover sticker cutout */
+.cv2 .polar.sk{background:none;padding:0;box-shadow:none;left:56%;top:0;width:24%;aspect-ratio:737/931;rotate:3deg}
+.cv2 .sk .card{position:absolute;left:-8%;right:-8%;top:24%;bottom:-2%;background:var(--ci) radial-gradient(circle,rgba(19,64,145,.18) 1.3px,transparent 1.8px) 0 0/12px 12px;border:2px solid var(--co);box-shadow:8px 10px 0 rgba(4,14,44,.35);rotate:-6deg}
+.cv2 .sk .h{position:absolute;width:10px;height:10px;background:#fff;border:2px solid var(--co)}
+.cv2 .sk .h.a{left:-6px;top:-6px}.cv2 .sk .h.b{right:-6px;top:-6px}.cv2 .sk .h.c{left:-6px;bottom:-6px}.cv2 .sk .h.d{right:-6px;bottom:-6px}
+.cv2 .sk .lbl{position:absolute;left:8%;top:-14px;background:#fff;border:2px solid var(--co);border-radius:7px;padding:3px 10px;font:700 min(.85cqw,11px) Montserrat;letter-spacing:.1em;text-transform:uppercase;color:var(--co);white-space:nowrap;box-shadow:0 2px 0 var(--co);z-index:2}
+.cv2 .sk>img{position:relative;display:block;width:100%;height:auto;clip-path:inset(-20% -20% 2% -20%);filter:drop-shadow(6px 8px 0 rgba(4,14,44,.35));transition:translate .4s cubic-bezier(.2,.7,.2,1)}
+.cv2 .sk:hover>img{translate:0 -8px}
+.cv2 .sk .sp1,.cv2 .sk .sp2{position:absolute;z-index:3}
+.cv2 .sk .sp1{right:-4%;top:22%;width:15%}.cv2 .sk .sp2{left:0;top:40%;width:9%}
+.cv2 .sk svg{width:100%;aspect-ratio:1;fill:var(--ci);stroke:var(--co);stroke-width:4;animation:tw 3.2s ease-in-out infinite}
+.cv2 .sk .sp2 svg{fill:#fff;animation-delay:1.2s}
+@container (max-width:700px){.cv2 .polar.sk{left:56%;top:0;width:42%}.cv2 .sk .lbl{font-size:2cqw}}
+
+/* experience cards: signature images */
+.xc .pan{justify-content:flex-start;padding:0!important;overflow:visible;z-index:2}
+.xc .sgw{position:absolute;inset:0;overflow:hidden}
+.xc .cap{z-index:1}
+.xc .sig{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .5s cubic-bezier(.2,.7,.2,1)}
+.xc:hover .sig{scale:1.06}
+.xc .pan::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(19,64,145,.18),rgba(19,64,145,0) 35%)}
+.xc .stx{position:relative;z-index:2;align-self:flex-start;margin:10px 0 0 10px;padding:5px 8px 6px;display:flex;flex-direction:column;gap:2px;border:1.5px solid var(--co);box-shadow:3px 3px 0 var(--co);max-width:70%}
+.xc.k0 .stx{background:var(--co);color:var(--ci);border-color:var(--ci);box-shadow:3px 3px 0 var(--ci)}
+.xc.k1 .stx{background:var(--ci);color:var(--co)}
+.xc.k2 .stx{background:var(--sl);color:var(--co)}
+.xc .stx .sv{margin:0;font-size:clamp(14px,1.5cqw,19px)}
+.xc .stx .sl{font-size:8px;letter-spacing:.06em}
+.xc .nn{z-index:2;-webkit-text-stroke-color:#fff!important;opacity:.85!important;text-shadow:0 0 8px rgba(4,14,44,.4)}
+.xc .pill,.xc .h{z-index:3}
+
+/* ── interactions v4 ── */
+.cv2 .stage>*{--mx:0;--my:0}
+.cv2 .note,.cv2 .polar,.cv2 .pst,.cv2 .tape,.cv2 .stamp{translate:calc(var(--mx)*var(--dp,10px)) calc(var(--my)*var(--dp,10px))}
+.cv2 .stamp{--dp:6px}.cv2 .note{--dp:16px}.cv2 .pst{--dp:26px}.cv2 .polar{--dp:22px}.cv2 .tape{--dp:12px}
+.js .cv2 .stage>*{animation:drop .9s cubic-bezier(.2,.9,.25,1.15) both}
+.js .cv2 .stamp{animation-delay:.05s}.js .cv2 .note{animation-delay:.25s}.js .cv2 .polar{animation-delay:.4s}.js .cv2 .pst{animation-delay:.55s}.js .cv2 .tape{animation-delay:.7s}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) scale(1.06)}to{opacity:1;transform:none}}
+.scrl{position:absolute;left:clamp(16px,3cqw,34px);bottom:clamp(14px,2cqw,24px);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 10px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-decoration:none;background:var(--co);padding:8px 9px 7px;border-radius:999px;box-shadow:3px 3px 0 var(--ci)}
+.scrl i{width:22px;height:34px;border:2px solid #fff;border-radius:12px;position:relative}
+.scrl i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--ci);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;translate:0 0}30%{opacity:1}100%{opacity:0;translate:0 12px}}
+.xc{transform-style:preserve-3d;will-change:transform}
+.xc .pan{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.xc .pan::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),transparent 55%);opacity:0;transition:opacity .3s}
+.xc:hover .pan::after{opacity:1}
+.mag{transition:translate .25s cubic-bezier(.2,.7,.2,1)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:70;width:52px;height:52px;border-radius:50%;border:0;background:var(--co);cursor:pointer;display:grid;place-items:center;opacity:0;scale:.6;pointer-events:none;transition:opacity .3s,scale .3s;box-shadow:0 6px 18px rgba(4,14,44,.35)}
+.totop.on{opacity:1;scale:1;pointer-events:auto}
+.totop svg.r{position:absolute;inset:0;rotate:-90deg}
+.totop svg.r circle{fill:none;stroke:var(--ci);stroke-width:3;stroke-dasharray:151;stroke-dashoffset:calc(151 - 151*var(--p,0))}
+.totop svg.a{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s}
+.totop:hover svg.a{translate:0 -3px}
+.cpy{margin-left:8px;border:1.5px solid var(--co);background:var(--ci);color:var(--co);font:700 10.5px Montserrat;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;cursor:pointer;box-shadow:2px 2px 0 var(--co);vertical-align:middle;transition:translate .15s,box-shadow .15s}
+.cpy:active{translate:2px 2px;box-shadow:0 0 0 var(--co)}
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 20px;z-index:95;background:var(--co);color:#fff;font:600 13px Montserrat;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .3s,translate .3s;pointer-events:none;display:flex;gap:8px;align-items:center}
+.toast svg{width:14px;height:14px;fill:var(--ci)}
+.toast.on{opacity:1;translate:-50% 0}
+.burst{position:fixed;z-index:96;pointer-events:none;width:14px;height:14px;fill:var(--ci);animation:burst .8s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--bx),var(--by)) rotate(200deg) scale(.2);opacity:0}}
+.kbd{position:fixed;left:22px;bottom:22px;z-index:70;background:rgba(255,255,255,.92);border:1.5px solid var(--co);color:var(--co);font:600 11px Montserrat;padding:7px 11px;border-radius:8px;opacity:0;translate:0 10px;transition:opacity .4s,translate .4s;pointer-events:none}
+.kbd.on{opacity:1;translate:0 0}.kbd b{display:inline-block;border:1px solid var(--co);border-radius:4px;padding:0 5px;margin:0 2px}
+@media (pointer:coarse){.kbd{display:none}}
+@media (prefers-reduced-motion:reduce){.js .cv2 .stage>*{animation:none}.xc .pan{transform:none}.cv2 .stage>*{translate:none!important}}
+
+/* intro facts v2 */
+.itr .facts.fx2{background:none;color:var(--co);max-width:720px;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) minmax(0,.95fr);gap:14px;margin-top:clamp(20px,3cqw,34px)}
+.itr .fx2 .fc{position:relative;background:#fff;border:1.5px solid var(--co);box-shadow:5px 5px 0 var(--co);padding:30px 14px 14px;font-size:13px;line-height:1.4;transition:translate .25s,box-shadow .25s}
+.itr .fx2 .fc+.fc{border-left:1.5px solid var(--co)}
+.itr .fx2 .fc:nth-child(2){box-shadow:5px 5px 0 var(--ci)}
+.itr .fx2 .fc:hover{translate:-2px -3px;box-shadow:8px 8px 0 var(--co)}
+.itr .fx2 .fc:nth-child(2):hover{box-shadow:8px 8px 0 var(--ci)}
+.itr .fx2 .ic{position:absolute;left:12px;top:-16px;width:34px;height:34px;border-radius:50%;background:var(--ci);border:1.5px solid var(--co);display:grid;place-items:center}
+.itr .fx2 .fc:nth-child(2) .ic{background:var(--co)}
+.itr .fx2 .fc:nth-child(2) .ic svg{stroke:var(--ci)}
+.itr .fx2 .ic svg{width:18px;height:18px;fill:none;stroke:var(--co);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.itr .facts.fx2 .fc>b{display:block;font:700 10px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:#5c6890;margin:0 0 4px}
+.itr .fx2 strong{display:block;font:800 14.5px/1.3 Montserrat;color:var(--co)}
+.itr .fx2 small{display:block;margin-top:4px;font-size:11.5px;color:#5c6890}
+.itr .fx2 .lg{display:flex;align-items:center;gap:6px;font:700 12px Montserrat;color:var(--co);margin-top:5px}
+.itr .fx2 .lg em{font-style:normal;font:800 10px Montserrat;background:var(--co);color:#fff;min-width:28px;text-align:center;padding:3px 4px;border-radius:4px}
+.itr .fx2 .lg i{font-style:normal;margin-left:auto;flex:none;font-size:9.5px!important;font:600 10.5px Montserrat;background:var(--ci);padding:2px 6px;border-radius:999px;white-space:nowrap}
+@container (max-width:760px){.itr .facts.fx2{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+/* ── contact v2: postcard ── */
+.ct2{background:var(--co) url(img/bg-cover.png) center/cover!important;image-rendering:pixelated}
+.ct2 .wall{display:none}
+.ct2 .in{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(16px,3cqw,40px);place-items:initial!important;image-rendering:auto}
+.ct2 .pc{position:relative;z-index:2;rotate:-1.5deg;background:radial-gradient(circle at 11px 11px,transparent 6.5px,var(--sl) 7px) -11px -11px/22px 22px;filter:drop-shadow(10px 12px 0 rgba(4,14,44,.4));padding:11px}
+.ct2 .pcf{position:relative;background:var(--sl) radial-gradient(circle,rgba(19,64,145,.1) 1.2px,transparent 1.7px) 0 0/16px 16px;padding:clamp(22px,3.4cqw,44px) clamp(20px,3.6cqw,46px)}
+.ct2 .pcf::after{content:"";position:absolute;inset:8px;border:1.5px dashed rgba(19,64,145,.25);pointer-events:none}
+.ct2 .pm{position:absolute;right:clamp(14px,2.4cqw,30px);top:clamp(14px,2.4cqw,30px);width:clamp(72px,8cqw,96px);aspect-ratio:1;border-radius:50%;border:2px solid var(--co);display:grid;place-content:center;text-align:center;font:600 10px/1.2 Montserrat;letter-spacing:.12em;color:var(--co);rotate:14deg;opacity:.75;box-shadow:inset 0 0 0 4px var(--sl),inset 0 0 0 5.5px var(--co)}
+.ct2 .pm b{font-size:13px;letter-spacing:.06em}.ct2 .pm i{font-style:normal;font-size:7px;letter-spacing:.3em}
+.ct2 .kick{margin:0 0 6px;font:600 11px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:#5c6890}
+.ct2 h2{font-weight:800;font-size:clamp(34px,5.2cqw,68px);line-height:.98;text-transform:none;max-width:none}
+.ct2 h2 mark{background:linear-gradient(transparent 58%,var(--ci) 58% 90%,transparent 90%);color:inherit;padding:0 .05em}
+.ct2 .sub{font-weight:300;letter-spacing:.06em;color:var(--co);margin:10px 0 clamp(16px,2.4cqw,24px)}
+.ct2 .lines{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1.5px solid var(--co);max-width:520px}
+.ct2 .lines li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid rgba(19,64,145,.18);font-size:14px;color:var(--ink)}
+.ct2 .lb{flex:none;width:62px;line-height:1.25;font:700 10px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:#5c6890}
+.ct2 .lines a{color:var(--co);font-weight:700;text-decoration:none;background:linear-gradient(var(--ci),var(--ci)) 0 100%/0 3px no-repeat;transition:background-size .3s}
+.ct2 .lines a:hover{background-size:100% 3px}
+.ct2 .lines .cpy{margin-left:auto}
+.ct2 .ctf{position:relative;margin:0;align-self:end;justify-self:center;width:min(100%,360px);aspect-ratio:737/931;rotate:3deg;z-index:2}
+.ct2 .cd{position:absolute;left:-6%;right:-6%;top:26%;bottom:-1%;background:var(--ci) radial-gradient(circle,rgba(19,64,145,.18) 1.3px,transparent 1.8px) 0 0/12px 12px;border:2px solid var(--co);box-shadow:10px 12px 0 rgba(4,14,44,.4);rotate:-6deg}
+.ct2 .cd .h{position:absolute;width:11px;height:11px;background:#fff;border:2px solid var(--co)}
+.ct2 .cd .h.a{left:-6px;top:-6px}.ct2 .cd .h.b{right:-6px;top:-6px}.ct2 .cd .h.c{left:-6px;bottom:-6px}.ct2 .cd .h.d{right:-6px;bottom:-6px}
+.ct2 .ctf>.lbl{position:absolute;left:4%;bottom:-12px;z-index:4;rotate:-6deg;background:#fff;border:2px solid var(--co);border-radius:7px;padding:3px 10px;font:700 10.5px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:var(--co);white-space:nowrap;box-shadow:0 2px 0 var(--co)}
+.ct2 .ctf>img{position:relative;display:block;width:100%;height:auto;clip-path:inset(-20% -20% 2% -20%);filter:drop-shadow(6px 8px 0 rgba(4,14,44,.35));transition:translate .4s cubic-bezier(.2,.7,.2,1)}
+.ct2 .ctf:hover>img{translate:0 -8px}
+.ct2 .hi{position:absolute;left:-16%;top:58%;z-index:3;background:#fff;color:var(--co);font:800 15px Montserrat;padding:8px 14px;border:2px solid var(--co);border-radius:18px 18px 18px 4px;box-shadow:3px 3px 0 var(--co);rotate:-8deg;transform-origin:100% 100%;animation:wave 2.8s ease-in-out infinite}
+@keyframes wave{0%,70%,100%{scale:1}80%{scale:1.12}90%{scale:.96}}
+.ct2 .pn{color:var(--co)!important;background:#fff;padding:4px 8px}
+@container (max-width:760px){.ct2 .in{grid-template-columns:minmax(0,1fr)}.ct2 .ctf{width:min(72%,300px);order:-1;margin-top:18px}.ct2 .pm{display:none}.ct2 .hi{left:-8%}}
+@media (prefers-reduced-motion:reduce){.ct2 .hi{animation:none}}
+html[lang=vi] .ct2 .lb{width:88px}
+
+@container (max-width:700px){
+ .cv2 .note{width:52%!important;left:1%!important}
+ .cv2 .note li{font-size:2.35cqw!important}
+ .cv2 .hi{font-size:2.8cqw!important}
+ .cv2 .polar.sk{left:57%!important;width:41%!important}
+ .cv2 .pst{left:auto!important;right:4%!important;top:auto!important;bottom:22%!important;width:13%!important}
+}
+@container (max-width:560px){
+ .pj .small{grid-template-columns:minmax(0,1fr)!important}
+ .pj .small .kvf{width:min(62%,260px)!important;margin:10px 0 18px 6px!important}
+}
+
+/* ── page links: binder rings + next tab ── */
+.stitch{display:none}
+.lnk{position:absolute;z-index:6;pointer-events:none}
+.lnk .rg::before,.lnk .rg::after{display:none}
+.lnk .rg:nth-child(1){rotate:-4deg}.lnk .rg:nth-child(4){rotate:5deg}
+.lnk .rg:nth-child(2),.lnk .rg:nth-child(3){display:none}
+.lnk .rg:nth-child(1){left:9%!important}.lnk .rg:nth-child(4){right:9%!important}
+.lnk .nx{display:none!important;pointer-events:auto;position:absolute;left:50%;top:50%;translate:-50% -50%;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;background:var(--ci);color:var(--co);border:2px solid var(--co);border-radius:999px;padding:6px 14px 6px 6px;text-decoration:none;font:700 11px Montserrat;letter-spacing:.06em;text-transform:uppercase;box-shadow:3px 3px 0 var(--bd);transition:translate .25s,box-shadow .25s}
+.lnk .nx .nn{background:var(--co);color:var(--ci);border-radius:999px;padding:3px 7px;font:800 10px Montserrat;letter-spacing:.04em}
+.lnk .nx b{font-weight:800}
+.lnk .nx b::before{content:"Next · ";font-weight:600;opacity:.75}
+html[lang=vi] .lnk .nx b::before{content:"Tiếp theo · "}
+.lnk .nx .ar{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:translate .25s}
+.lnk .nx:hover{translate:-50% calc(-50% - 2px);box-shadow:4px 5px 0 var(--bd)}
+.lnk .nx:hover .ar{translate:0 2px}
+@container (max-width:9999px){}
+@media (max-width:700px){.lnk .rg{width:34px}.lnk .nx{font-size:10px;padding:5px 11px 5px 5px}}
+@media print{.lnk{display:none}}
+.lnk .rg{display:none!important}
+.lnk .st{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;fill:var(--ci);animation:spin 10s linear infinite}
+.ct2 .lines a.fb{display:inline-flex;align-items:center;gap:7px}
+.ct2 .lines a.fb svg{width:18px;height:18px;padding:3px;border-radius:50%;background:var(--co);fill:#fff;flex:none}
+.ct2 .lines a.fb .ex{font-size:12px;opacity:.6}
+
+/* e2e fixes */
+.cv2 .sk .lbl{font-size:max(9.5px,min(.85cqw,11px))}
+.cv2 .note li{font-size:max(9.5px,min(1.2cqw,15px))}.cv2 .hi{font-size:max(10px,min(1.35cqw,17px))}
+@container (max-width:700px){.cv2 .note li{font-size:max(9.5px,2.35cqw)!important}.cv2 .hi{font-size:max(10px,2.8cqw)!important}}
+footer a{display:inline-block;padding:8px 4px}
+@container (max-width:460px){.tt b{font-size:clamp(26px,8.6cqw,36px);overflow-wrap:anywhere}}
+/* ── page patterns ── */
+.pat{position:absolute;inset:0;z-index:1;pointer-events:none}
+.pat.p-top{background:repeating-radial-gradient(circle at 16% 86%,transparent 0 38px,rgba(19,64,145,.11) 38px 39.5px);-webkit-mask:radial-gradient(circle at 16% 86%,#000 0,#000 30%,transparent 62%);mask:radial-gradient(circle at 16% 86%,#000 0,#000 30%,transparent 62%)}
+.pat.p-top::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(19,64,145,.07) 0 1px,transparent 1px 14px);left:42%;width:16%}
+.pat.p-skills{background:linear-gradient(rgba(19,64,145,.11) 1px,transparent 1px) 0 0/140px 140px,linear-gradient(90deg,rgba(19,64,145,.11) 1px,transparent 1px) 0 0/140px 140px,linear-gradient(rgba(19,64,145,.05) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(19,64,145,.05) 1px,transparent 1px) 0 0/28px 28px;-webkit-mask:linear-gradient(100deg,#000 0,#000 30%,transparent 62%);mask:linear-gradient(100deg,#000 0,#000 30%,transparent 62%)}
+.pat.p-work{background:url("img/fx-2.png") 0 0/120px 26px;opacity:.22;-webkit-mask:radial-gradient(ellipse at 18% 82%,#000 0,#000 25%,transparent 60%);mask:radial-gradient(ellipse at 18% 82%,#000 0,#000 25%,transparent 60%)}
+.pat.p-climax{background:url("img/fx-3.png") right top/min(62%,640px) auto no-repeat;opacity:.2}
+.pat.p-climax::after{content:"";position:absolute;left:0;bottom:0;width:40%;height:50%;background:url("img/fx-3.png") left bottom/100% auto no-repeat;transform:scale(-1,-1);opacity:.7}
+.pat.p-admissions{background:url("img/fx-4.png") 0 0/180px 180px;opacity:.32;-webkit-mask:radial-gradient(ellipse at 78% 88%,#000 0,rgba(0,0,0,.6) 28%,transparent 62%);mask:radial-gradient(ellipse at 78% 88%,#000 0,rgba(0,0,0,.6) 28%,transparent 62%)}
+.ct .wall .rays{position:absolute;inset:0;background:repeating-conic-gradient(from -4deg at 78% 62%,rgba(255,255,255,.55) 0 5deg,transparent 5deg 15deg);-webkit-mask:radial-gradient(circle at 78% 62%,transparent 0 10%,#000 30%,transparent 78%);mask:radial-gradient(circle at 78% 62%,transparent 0 10%,#000 30%,transparent 78%)}
+.ct .wall .rings{position:absolute;inset:0;background:repeating-radial-gradient(circle at 78% 62%,transparent 0 46px,rgba(19,64,145,.12) 46px 47.5px)}
+.ct .wall .pat2{position:absolute;left:0;top:0;width:46%;height:100%;background:radial-gradient(circle,rgba(19,64,145,.2) 1.4px,transparent 2px) 0 0/18px 18px;-webkit-mask:linear-gradient(90deg,#000,transparent);mask:linear-gradient(90deg,#000,transparent)}
+@keyframes rays{to{rotate:0deg}}
+
+/* ── experience: lineup cards ── */
+.exp .in{grid-template-columns:minmax(0,.9fr) minmax(0,2.3fr)!important;align-items:start}
+.exp .in>div:first-child{align-self:center}
+.exp .tt b{font-size:clamp(26px,2.9cqw,42px)!important;white-space:nowrap}
+.xcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6cqw,34px);position:relative;z-index:1}
+.xcol{display:flex;flex-direction:column;gap:clamp(30px,3.6cqw,46px);position:relative}
+.xcol:nth-child(1){padding-top:clamp(40px,6cqw,84px)}
+.xcol:nth-child(3){padding-top:clamp(70px,9cqw,130px)}
+.xcol::before,.xcol::after{content:"";position:absolute;top:-400px;bottom:-400px;width:1px;background:rgba(19,64,145,.13);left:-1px}
+.xcol::after{left:auto;right:-1px}
+.xc{position:relative;display:block;text-decoration:none;color:var(--co);padding-top:14px;transition:translate .3s cubic-bezier(.2,.7,.2,1)}
+.xc .tb{position:absolute;top:0;left:50%;translate:-50% 0;z-index:3;background:#fff;border:1.5px solid var(--co);border-radius:7px;padding:4px 12px;font:700 10.5px Montserrat;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 0 var(--co)}
+.xc .pan{position:relative;aspect-ratio:5/4;border:1.5px solid var(--co);padding:clamp(14px,1.8cqw,22px) clamp(12px,1.5cqw,18px);display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:visible}
+.xc.k0 .pan{background:var(--co);color:var(--ci)}
+.xc.k1 .pan{background:var(--ci);color:var(--co)}
+.xc.k2 .pan{background:var(--sl) radial-gradient(circle,rgba(19,64,145,.16) 1.2px,transparent 1.7px) 0 0/14px 14px;color:var(--co)}
+.xc .h{position:absolute;width:9px;height:9px;background:#fff;border:1.5px solid var(--co);z-index:2;transition:scale .25s}
+.xc .h.a{left:-5px;top:-5px}.xc .h.b{right:-5px;top:-5px}.xc .h.c{left:-5px;bottom:-5px}.xc .h.d{right:-5px;bottom:-5px}
+.xc .nn{position:absolute;right:10px;top:6px;font:800 clamp(30px,4cqw,48px)/1 Montserrat;color:transparent;-webkit-text-stroke:1.3px var(--co);opacity:.5}
+.xc.k0 .nn{-webkit-text-stroke-color:var(--ci)}
+.xc .sv{font:800 clamp(20px,2.6cqw,32px)/1.05 Montserrat;letter-spacing:-.01em;margin-top:6px}
+.xc .sl{font:700 10px/1.35 Montserrat;letter-spacing:.08em;text-transform:uppercase;max-width:24ch;opacity:.9}
+.xc.k0 .sl{color:#e9eefb}
+.xc .pill{position:absolute;left:14px;bottom:-15px;z-index:3;display:inline-flex;align-items:center;gap:0;background:var(--co);color:#fff;border:1.5px solid var(--sl);border-radius:999px;padding:5px 14px;font:700 12px Montserrat;white-space:nowrap;box-shadow:0 0 0 1.5px var(--co)}
+.xc.k0 .pill{background:var(--ci);color:var(--co)}
+.xc .arw{position:absolute;left:-14px;top:-15px;width:14px;height:18px;fill:var(--ci);stroke:var(--co);stroke-width:1.2;rotate:-12deg;transition:translate .3s}
+.xc.k0 .arw{fill:var(--co);stroke:var(--sl)}
+.xc .cap{position:relative;background:#fff;border:1.5px solid var(--co);border-top:0;padding:24px 14px 13px;text-align:center}
+.xc .cap strong{display:block;font:800 12.5px/1.3 Montserrat;text-transform:uppercase;letter-spacing:.03em}
+.xc .cap small{display:block;font-size:11.5px;color:#4a567c;margin-top:4px;line-height:1.4}
+.xc .cap .br{display:block;margin-top:6px;font-size:11px;font-weight:600;line-height:1.45}
+.xc:hover{translate:0 -6px}
+.xc:hover .h{scale:1.35}
+.xc:hover .arw{translate:-4px -4px}
+.xc:hover .cap strong{text-decoration:underline;text-decoration-color:var(--ci);text-decoration-thickness:3px;text-underline-offset:3px}
+.xc.k1 .pan{box-shadow:6px 6px 0 var(--co)}
+.xc.k0 .pan{box-shadow:6px 6px 0 var(--ci)}
+.xc.k2 .pan{box-shadow:6px 6px 0 rgba(19,64,145,.18)}
+@container (max-width:980px){.exp .in{grid-template-columns:minmax(0,1fr)!important}.xcol:nth-child(n){padding-top:0}.xcol:nth-child(2){padding-top:40px}}
+@container (max-width:640px){.xc .pan{aspect-ratio:16/9}.xcols{grid-template-columns:minmax(0,1fr)}.xcol{display:contents}.xcols{gap:36px}.xcol::before,.xcol::after{display:none}}
+@media (prefers-reduced-motion:reduce){.js .rvl{opacity:1;transform:none}.js .tt b{clip-path:none}.orbw{translate:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="spk" viewBox="0 0 100 100"><path d="M50.00,0.00 L52.10,44.92 L71.21,28.79 L55.08,47.90 L100.00,50.00 L55.08,52.10 L71.21,71.21 L52.10,55.08 L50.00,100.00 L47.90,55.08 L28.79,71.21 L44.92,52.10 L0.00,50.00 L44.92,47.90 L28.79,28.79 L47.90,44.92Z"/></symbol></defs></svg>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:var(--sl);border-bottom:1px solid #e4d9ca;padding:8px max(3vw,12px)}
+nav.top .wrap{max-width:1280px;margin-inline:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.logo{font:800 clamp(20px,2vw,26px)/1 Montserrat,sans-serif;color:var(--co);text-decoration:none;letter-spacing:.02em;white-space:nowrap;padding:8px 0}
+.logo span{font-weight:800;letter-spacing:.02em}
+.logo i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ci);margin-left:2px;box-shadow:0 0 0 1.5px var(--co)}
+.menu{display:flex;align-items:center;gap:clamp(8px,2vw,28px)}
+.menu>a,.dd>button{font:500 15px Montserrat,sans-serif;color:var(--ink);text-decoration:none;background:none;border:0;padding:12px 4px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.menu>a:hover,.dd>button:hover,.menu>a.act,.dd>button.act{color:var(--co);text-decoration:underline;text-decoration-color:var(--ci);text-decoration-thickness:4px;text-underline-offset:6px}
+.menu>a.cta{background:var(--co);color:var(--sl);border-radius:999px;padding:12px 22px;font-weight:600;text-decoration:none}
+.menu>a.cta:hover,.menu>a.cta.act{background:var(--ci);color:var(--co)}
+.dd{position:relative}.dd svg{transition:transform .2s}.dd.on svg{transform:rotate(180deg)}
+.dd ul{display:none;position:absolute;top:100%;left:50%;translate:-50% 0;list-style:none;margin:6px 0 0;padding:8px;background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(10,34,83,.22);min-width:260px}
+.dd.on ul{display:block}
+.dd li a{display:flex;gap:10px;padding:10px 12px;border-radius:8px;text-decoration:none;font-size:14px}
+.dd li a b{color:var(--co);font-weight:800}
+.dd li a:hover{background:var(--pa)}
+.lang{justify-self:end;display:flex;border:1.5px solid var(--co);border-radius:999px;overflow:hidden}
+.lang button{font:700 12px Montserrat,sans-serif;letter-spacing:.1em;border:0;padding:10px 16px;min-height:40px;cursor:pointer;background:transparent;color:var(--co)}
+.lang button[aria-pressed=true]{background:var(--co);color:var(--sl)}
+.burger{display:none;background:none;border:0;padding:10px;cursor:pointer}
+@media(max-width:900px){nav.top .wrap{grid-template-columns:1fr auto auto}.burger{display:block}.menu{display:none;grid-column:1/-1;grid-row:2;flex-direction:column;align-items:stretch;gap:0;padding-bottom:10px}.menu.open{display:flex}.dd ul{position:static;translate:none;box-shadow:none;background:transparent;padding:0 0 0 12px}.menu>a.cta{justify-content:center;margin-top:8px}}
+.dots{position:fixed;right:clamp(4px,.8vw,12px);top:50%;translate:0 -50%;z-index:15;display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:10px 6px;background:rgba(252,249,244,.92);border-radius:999px}
+.dots a{display:block;width:10px;height:10px;border-radius:50%;border:2px solid var(--co)}
+.dots a.act{background:var(--co);transform:scale(1.25)}
+@media(max-width:900px){.dots{display:none}}
+</style>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#top">QUANGHUY<i></i></a>
+  <div class="menu" id="menu">
+    <a href="#intro">About</a><a href="#education">Education</a><a href="#skills">Skills</a>
+    <div class="dd" id="dd"><button id="ddBtn" aria-expanded="false" aria-controls="ddList">Experience <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>
+      <ul id="ddList"><li><a href="#work"><b>◆</b>My experience</a></li><li><a href="#climax"><b>01</b>Climax Creatology</a></li><li><a href="#cathifood"><b>02</b>CaThiFood campaign</a></li><li><a href="#htv"><b>03</b>HTV Television</a></li><li><a href="#olympic"><b>04</b>Olympic Event FPT</a></li><li><a href="#tiktok"><b>05</b>TikTok “Ăn uống gì nào”</a></li><li><a href="#admissions"><b>06</b>FPT Admissions</a></li><li><a href="#awards"><b>★</b>Hue Young Creatory</a></li><li><a href="#shortfilm"><b>★</b>Short film award</a></li></ul></div>
+    <a class="cta" href="#contact">Contact</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button id="en" aria-pressed="true" title="View in English">EN</button><button id="vi" aria-pressed="false" title="Xem bản tiếng Việt">VI</button></div>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 8h18M4 13h18M4 18h18" stroke="var(--co)" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+</div></nav>
+<ul class="dots" id="dots" aria-label="Sections"></ul>
+
+<main class="deck">
+
+<!-- ===== COVER — "port / FOLIO." ===== -->
+<style>
+.cov .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
+.cov .band{left:42%;width:16%}
+.cov h1 i{display:block;font-style:normal;font-weight:300;font-size:min(10.5cqw,140px);letter-spacing:.04em;line-height:.9}
+.cov h1 b{display:block;font-weight:800;font-size:min(11.5cqw,150px);line-height:.95;letter-spacing:-.01em}
+.cov h1 b em{font-style:normal;color:var(--ci);-webkit-text-stroke:2px var(--co);paint-order:stroke fill}
+.cov .lens{margin:clamp(16px,2.6cqw,32px) 0 0;max-width:min(30cqw,380px);font-weight:300;font-size:clamp(15px,1.8cqw,21px);line-height:1.45;color:var(--co);letter-spacing:.02em;border-left:3px solid var(--ci);padding-left:14px}
+.cov .pic{position:relative;align-self:stretch;margin:calc(-1 * clamp(24px,4.4cqw,64px)) calc(-1 * clamp(24px,4.4cqw,64px)) calc(-1 * clamp(24px,4.4cqw,64px)) 0;background:linear-gradient(180deg,#e3e8f3,#d3dbed);overflow:hidden;min-height:420px}
+.cov .pic img{position:absolute;left:50%;bottom:0;translate:-50% 0;height:94%;width:auto;max-width:none}
+.cov .tag{position:absolute;right:clamp(16px,2.4cqw,30px);top:clamp(14px,2cqw,24px);font:600 10.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--co);z-index:2}
+@container (max-width:700px){.cov .in{grid-template-columns:minmax(0,1fr)}.cov .band{display:none}.cov .lens{max-width:none}.cov .pic{margin:20px calc(-1 * clamp(24px,4.4cqw,64px)) calc(-1 * clamp(24px,4.4cqw,64px));min-height:380px}.cov h1 i{font-size:17cqw}.cov h1 b{font-size:19cqw}}
+</style>
+<section class="pg cov cv2" id="top" data-label="Cover">
+  <span class="tag">A portfolio by Le Quang Huy</span>
+  <div class="in">
+    <div class="stage">
+      <div class="stamp" aria-hidden="false"><div class="face">
+        <h1><i>port</i><b>FOLIO<em>.</em></b></h1>
+      </div></div>
+      <div class="note"><div class="paper" style="clip-path:polygon(100% 0,100% 100%,6% 100%,0.5% 97.6%,6.6% 95.3%,0.3% 93.1%,6.6% 90.8%,4.0% 87.5%,8.1% 84.1%,2.7% 81.7%,6.1% 79.4%,0.5% 77.1%,5.9% 74.9%,4.1% 71.5%,8.2% 68.1%,1.0% 64.9%,6.2% 61.7%,3.7% 58.8%,8.4% 55.8%,0.4% 52.5%,7.4% 49.2%,2.5% 46.2%,5.7% 43.2%,0.4% 40.5%,8.7% 37.7%,2.7% 34.5%,6.2% 31.2%,2.9% 27.8%,8.5% 24.4%,2.5% 21.2%,6.7% 17.9%,2.2% 15.0%,5.6% 12.1%,4.1% 9.6%,5.2% 7.2%,3.1% 5.1%,6.1% 3.0%,2.4% 1.5%,6.4% 0.0%)">
+        <p class="hi">Hi! I’m Quang Huy</p>
+        <ul><li>Strategic planning</li><li>Consumer insight</li><li>Content &amp; scripts</li><li>Media planning</li><li>Events &amp; community</li></ul>
+      </div><svg class="pin" viewBox="0 0 26 70" aria-hidden="true"><circle cx="13" cy="8" r="6.5" fill="none" stroke="#8c94a8" stroke-width="2.4"/><path d="M8 13 L8 60 Q13 70 18 60 L18 12" fill="none" stroke="#a4abbd" stroke-width="2.4" stroke-linecap="round"/><path d="M18 12 L18 52" stroke="#6f7790" stroke-width="2.4"/></svg></div>
+      <div class="pst" aria-hidden="true"><div class="pf"><svg><use href="#spk"/></svg><b>VIỆT NAM</b><span>HCMC</span></div></div>
+      <figure class="polar sk"><div class="card"><i class="h a"></i><i class="h b"></i><i class="h c"></i><i class="h d"></i><span class="lbl">Class of 2026</span></div><img src="img/huy-sticker.webp" alt="Le Quang Huy in graduation gown holding his FPT University diploma" width="737" height="931"><span class="sp1"><svg><use href="#spk"/></svg></span><span class="sp2"><svg><use href="#spk"/></svg></span></figure>
+      <p class="tape lens">Exploring the outside and inside world through my lens</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== THE INTRO — "through my lens": photo framed like a camera viewfinder ===== -->
+<style>
+.itr .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5cqw,72px);align-items:center}
+.itr .ghost{position:absolute;left:clamp(14px,3cqw,40px);bottom:clamp(-30px,-2cqw,-10px);font:800 min(22cqw,280px)/1 Montserrat,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(19,64,145,.06);letter-spacing:-.02em;pointer-events:none;white-space:nowrap}
+.itr .lead{font-weight:300;font-size:clamp(24px,3.2cqw,40px);line-height:1.25;color:var(--co);margin:clamp(18px,3cqw,34px) 0 clamp(14px,2cqw,22px);max-width:18em}
+.itr .lead b{font-weight:800}
+.itr .lead mark{background:linear-gradient(transparent 55%,var(--ci) 55% 92%,transparent 92%);color:inherit;padding:0 .08em}
+.itr .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;font-size:13.5px;max-width:640px}
+.itr .body p{margin:0}
+.itr .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(18px,3cqw,32px);background:var(--co);color:var(--sl);max-width:640px}
+.itr .facts div{padding:14px 16px;font-size:13px;line-height:1.45}
+.itr .facts div+div{border-left:1px solid rgba(252,249,244,.22)}
+.itr .facts b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ci);margin-bottom:2px}
+.itr .shot{position:relative;justify-self:center;width:min(100%,420px);aspect-ratio:4/5}
+.itr .shot::before{content:"";position:absolute;inset:-6% -7% 9% 14%;background:var(--co)}
+.itr .shot .dot{position:absolute;left:-9%;bottom:-7%;width:34%;aspect-ratio:1;border-radius:50%;background:var(--ci)}
+.itr .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:1}
+@container (max-width:760px){.itr .in{grid-template-columns:minmax(0,1fr)}.itr .shot{order:-1;width:min(86%,380px);margin:10px 0 18px}.itr .body{grid-template-columns:minmax(0,1fr)}.itr .facts{grid-template-columns:minmax(0,1fr)}.itr .facts div+div{border-left:0;border-top:1px solid rgba(252,249,244,.22)}.itr .ghost{display:none}}
+</style>
+<section class="pg itr" id="intro" data-label="Intro">
+  <span class="ghost" aria-hidden="true">hello</span>
+  <div class="in">
+    <div>
+      <h2 class="tt"><i>the</i><b>Intro</b></h2>
+      <p class="lead">Hello, I'm <b>Huy</b> — I connect audiences and brands through <mark>insight</mark> and <mark>stories</mark>.</p>
+      <div class="body">
+        <p>Recent graduate from FPT University majoring in Multimedia Communication, with a strong passion for content creation, planning, nature and travel.</p>
+        <p>Proactive and detail-oriented, with hands-on experience in social content, consumer research, campaign planning and collaborative projects — eager to grow in a dynamic, creative marketing environment.</p>
+      </div>
+      <div class="facts fx2">
+        <div class="fc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span><b>Based in</b><strong>Ho Chi Minh City</strong><small>Vietnam</small></div>
+        <div class="fc"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h10v7H8l-4 3z"/><path d="M14 9h6v7h-2v3l-3.5-3H10v-2"/></svg></span><b>Languages</b><span class="lg"><em>EN</em>English<i>IELTS 6.5</i></span><span class="lg"><em>中文</em>Chinese<i>Intermediate</i></span></div>
+        <div class="fc"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".9"/></svg></span><b>Focus</b><strong>Communication &amp; management</strong></div>
+      </div>
+    </div>
+    <div class="shot">
+      <span class="dot"></span>
+      <img src="img/huy-dalat.webp" alt="Huy sitting with a film camera at a hillside café in Da Lat" width="1100" height="1487">
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION ("the abouts" layout) ===== -->
+<style>
+.edu .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4cqw,56px);align-items:center}
+.edu .ps{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-self:stretch}
+.edu .ps img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
+.edu .ps img:first-child{object-position:50% 40%}
+.edu .ps img:last-child{margin-top:12%;height:88%;object-position:22% 40%}
+.edu mark{background:linear-gradient(transparent 50%,var(--ci) 50% 94%,transparent 94%);color:inherit;font-weight:600;padding:0 .1em}
+.edu h2{margin-left:calc(-1 * min(12cqw,150px));position:relative;z-index:2;background:linear-gradient(90deg,transparent 0 0,var(--sl) 0);padding:6px 0 6px 18px;display:inline-block}
+.edu .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 16px}
+.edu .row div{border-top:2px solid var(--co);padding-top:8px}
+.edu .row b{display:block;white-space:nowrap;font-weight:800;font-size:clamp(20px,2.3cqw,30px);color:var(--co);line-height:1.1}
+.edu .row span{font-size:12px;color:var(--mut)}
+@container (max-width:700px){.edu .in{grid-template-columns:minmax(0,1fr)}.edu h2{margin-left:0;padding-left:0}.edu .ps img{min-height:220px;max-height:340px}}
+</style>
+<section class="pg edu" id="education" data-label="Education">
+  <div class="in">
+    <div class="ps"><img src="img/huy-honor.webp" alt="Huy holding his Honorable Student of Semester certificate at FPT University" width="900" height="1666"><img src="img/huy-talk.webp" alt="Huy speaking at a talk event at FPT University" width="1000" height="1333"></div>
+    <div class="txt">
+      <h2 class="tt"><i>my</i><b>Education</b></h2>
+      <div class="row"><div><b>3.5/4.0</b><span>GPA</span></div><div><b>6.5</b><span>IELTS</span></div><div><b>2022–2026</b><span>FPT University</span></div></div>
+      <p class="lab">Bachelor of Multimedia Communication — FPT University HCMC</p>
+      <p><mark>Honorable Student every semester.</mark> Graduation project: the CaThiFood branding campaign, which lifted brand awareness from 15.5% to 45.7%.</p>
+      <p class="lab">Certificates &amp; languages</p>
+      <p>Social Media Marketing (Coursera) · English IELTS 6.5 · Intermediate Chinese.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT I DO? — big vertical list ===== -->
+<style>
+.wid .in{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,5cqw,72px);align-items:center}
+.wid .l p.int{margin:clamp(14px,2.4cqw,24px) 0 clamp(18px,2.6cqw,28px);font-size:clamp(16px,1.7cqw,19px);line-height:1.5;color:var(--ink);max-width:30ch}
+.wid .l p.int b{color:var(--co);font-weight:800;background:linear-gradient(transparent 60%,var(--ci) 60% 92%,transparent 92%)}
+.wid .box{background:var(--co);color:var(--sl);padding:clamp(18px,2.6cqw,28px)}
+.wid .lab2{font:700 11px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:var(--ci);margin:0 0 10px}
+.wid .tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.wid .tools li{font-size:13.5px;font-weight:600;padding:7px 0;border-bottom:1px solid rgba(252,249,244,.2);display:flex;gap:8px;align-items:center}
+.wid .tools li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ci);flex:none}
+.wid .box2{background:#efe3d5;color:var(--co);margin-top:0}
+.wid .box2 .lab2{color:var(--co)}
+.wid .box2 .tools li{border-bottom-color:rgba(19,64,145,.18)}
+.wid .box2 .tools li::before{background:var(--co)}
+.wid .tl2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wid .tl2 li{border:0;padding:0;gap:10px}
+.wid .tl2 li::before{display:none}
+.wid .tl2 .mk{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--co);color:var(--ci);font:800 13px Montserrat;letter-spacing:.02em}
+.wid .tl2 b{display:block;font-size:13px;font-weight:700;line-height:1.2}
+.wid .tl2 small{display:block;font-size:11px;font-weight:500;color:#4a567c}
+.wid .tl2 .mk.lg{background:#fff;padding:5px;box-shadow:0 0 0 1px rgba(19,64,145,.12)}
+.wid .tl2 .mk.lg img{width:100%;height:100%;object-fit:contain;display:block}
+.wid ol.big{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--co)}
+.wid ol.big li{display:grid;grid-template-columns:clamp(56px,8cqw,96px) minmax(0,1fr) minmax(0,1.05fr);gap:clamp(10px,2cqw,24px);align-items:baseline;padding:clamp(12px,1.8cqw,20px) 0;border-bottom:1px solid #e3d8c9;transition:padding .2s}
+.wid ol.big li:hover{padding-left:8px}
+.wid ol.big .n{position:relative;display:inline-block;justify-self:start;font:300 clamp(26px,3.2cqw,40px)/1 Montserrat;color:var(--co);font-variant-numeric:tabular-nums;letter-spacing:.02em;padding-bottom:8px}
+.wid ol.big .n::after{content:"";position:absolute;left:2px;bottom:0;width:8px;height:3px;background:var(--ci);transition:width .3s cubic-bezier(.2,.7,.2,1)}
+.wid ol.big li:hover .n::after,.wid ol.big li.hi .n::after{width:calc(100% - 4px)}
+.wid ol.big li.hi .n{font-weight:500}
+.wid ol.big h3{margin:0;font-weight:800;font-size:clamp(17px,2.2cqw,26px);line-height:1.1;text-transform:uppercase;color:var(--co);letter-spacing:.01em}
+.wid ol.big h3 em{display:inline-block;vertical-align:middle;margin-left:10px;font:700 10px Montserrat;font-style:normal;letter-spacing:.12em;background:var(--ci);color:var(--co);padding:3px 8px}
+.wid ol.big p{margin:0;font-size:14px;color:#33416b}
+@container (max-width:860px){.wid .in{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:560px){.wid ol.big li{grid-template-columns:52px minmax(0,1fr)}.wid ol.big p{grid-column:2}}
+</style>
+<section class="pg wid" id="skills" data-label="What I do">
+  <div class="in">
+    <div class="l">
+      <h2 class="tt"><i>what</i><b>I do?</b></h2>
+      <p class="int">Six things I bring to a brand team — from finding the <b>insight</b> to pitching the <b>idea</b> and making the content happen.</p>
+      <div class="box box2">
+        <p class="lab2">Tools</p>
+        <ul class="tools tl2"><li><span class="mk lg"><img src="img/tools/canva.png" alt="Canva logo" width="160" height="160"></span><span><b>Canva</b><small>Design</small></span></li><li><span class="mk lg"><img src="img/tools/capcut.png" alt="CapCut logo" width="160" height="160"></span><span><b>CapCut</b><small>Video</small></span></li><li><span class="mk lg"><img src="img/tools/meta.png" alt="Meta logo" width="160" height="160"></span><span><b>Meta Business Suite</b><small>Social</small></span></li><li><span class="mk lg"><img src="img/tools/gslides.png" alt="Google Slides logo" width="160" height="160"></span><span><b>Google Slides</b><small>Decks</small></span></li><li><span class="mk lg"><img src="img/tools/gforms.png" alt="Google Forms logo" width="160" height="160"></span><span><b>Google Forms</b><small>Surveys</small></span></li><li><span class="mk lg"><img src="img/tools/gdrive.png" alt="Google Drive logo" width="160" height="160"></span><span><b>Google Drive</b><small>Files</small></span></li><li><span class="mk lg"><img src="img/tools/gcal.png" alt="Google Calendar logo" width="160" height="160"></span><span><b>Google Calendar</b><small>Planning</small></span></li></ul>
+      </div>
+    </div>
+    <ol class="big"><li class="hi"><span class="n">01</span><h3>Consumer insight<em>Strongest skill</em></h3><p>Surveys, deep interviews, persona and insight (Truth – Tension – Motivation).</p></li><li><span class="n">02</span><h3>Market research</h3><p>Industry, trend and competitor analysis with 4Ps, Porter's Five Forces, SWOT.</p></li><li><span class="n">03</span><h3>IMC planning</h3><p>Big idea, phased campaigns, content calendars, KPIs, risk and budget.</p></li><li><span class="n">04</span><h3>Content &amp; scripts</h3><p>Scripts for TV, YouTube and TikTok; on-screen hosting; daily social posts.</p></li><li><span class="n">05</span><h3>Pitch decks</h3><p>Designing decks and presenting to clients and judges.</p></li><li><span class="n">06</span><h3>Team &amp; events</h3><p>Leading teams, timelines and large-scale event operations.</p></li></ol>
+  </div>
+</section>
+
+<!-- ===== MY EXPERIENCE — list layout + highlight card ===== -->
+<style>
+.exp .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(22px,4.4cqw,64px);align-items:center}
+.exp .band{right:0;width:22%}
+.exp .tt b{font-size:clamp(30px,4.4cqw,60px)}
+.exp .int{margin:clamp(12px,2cqw,20px) 0 clamp(18px,2.6cqw,28px);font-size:clamp(15px,1.6cqw,18px);line-height:1.5;color:var(--ink);max-width:30ch}
+.exp .rows{position:relative;z-index:1;list-style:none;margin:0;padding:0;border-top:1.5px solid var(--co)}
+.exp .rows a{display:grid;grid-template-columns:clamp(48px,6cqw,70px) minmax(0,1fr) auto;gap:14px;align-items:center;padding:clamp(10px,1.4cqw,14px) 0;border-bottom:1px solid #e3d8c9;text-decoration:none;transition:padding .2s}
+.exp .rows a:hover{padding-left:8px}
+.exp .rows .n{font:800 clamp(26px,3.4cqw,40px)/1 Montserrat;color:transparent;-webkit-text-stroke:1.5px var(--co);transition:color .2s}
+.exp .rows a:hover .n{color:var(--co)}
+.exp .rows .tg{display:inline-block;font:700 10px Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--co);border:1px solid rgba(19,64,145,.4);padding:2px 7px;margin-bottom:5px}
+.exp .rows strong{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--co);font-size:14px}
+.exp .rows strong::after{content:" →";opacity:0;transition:opacity .2s}
+.exp .rows a:hover strong::after{opacity:1}
+.exp .rows small{display:block;font-size:12.5px;color:#4a567c;margin-top:2px}
+.exp .rows .br{display:block;margin-top:4px;font-size:12px;font-weight:600;color:var(--co);line-height:1.5;max-width:42ch}
+.exp .rows em{font-style:normal;font-weight:800;color:var(--co);background:var(--ci);padding:6px 10px 7px;font-size:14px;white-space:nowrap;text-align:right;line-height:1.2;box-shadow:4px 4px 0 var(--co)}
+.exp .rows em small{display:block;font-weight:700;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--co);opacity:.85;margin-top:2px}
+@container (max-width:760px){.exp .in{grid-template-columns:minmax(0,1fr)}.exp .band{display:none}.exp .rows a{grid-template-columns:44px minmax(0,1fr)}.exp .rows em{grid-column:2;justify-self:start}}
+</style>
+<section class="pg exp" id="work" data-label="Experience">
+  <div class="band"></div>
+  <div class="in">
+    <div>
+      <h2 class="tt"><i>my</i><b>Experience</b></h2>
+      <p class="int">Six projects across agency strategy, brand campaigns, broadcast media and community events.</p>
+    </div>
+    <div class="xcols" id="rows"></div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ("design project" layouts, alternating) ===== -->
+<style>
+.pj .in{display:grid;gap:clamp(18px,3cqw,40px) clamp(20px,4cqw,56px)}
+.pA .in{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.pB .in{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.pj .th{display:flex;align-items:center;gap:clamp(14px,2cqw,24px)}
+.pj .th .lg{flex:none;width:clamp(52px,6cqw,76px);height:auto}
+.pj .th .lg.wd{width:clamp(96px,12cqw,150px)}
+.pj .tt .st2{display:block;font-size:.4em;font-weight:800;letter-spacing:.02em;line-height:1.15;margin-top:.25em}
+.pj .tt .lk{color:inherit;text-decoration:none;background:linear-gradient(var(--ci),var(--ci)) 0 92%/0 6px no-repeat;transition:background-size .3s}
+.pj .tt .lk:hover{background-size:100% 6px}
+.pj .tt .lk span{font-size:.42em;vertical-align:.9em;margin-left:.15em;font-weight:700}
+.kpx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;margin-top:8px}
+.kpx div{border-top:3px solid var(--co);background:#f2ebe1;padding:12px 14px}
+.kpx b{display:block;font-weight:800;font-size:clamp(26px,3cqw,36px);line-height:1;color:var(--co)}
+.kpx strong{display:block;margin-top:6px;font:700 11px Montserrat;letter-spacing:.1em;text-transform:uppercase;color:var(--co)}
+.kpx span{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:#3a466e}
+@container (max-width:520px){.kpx{grid-template-columns:minmax(0,1fr)}}
+.pj .big.gal2{min-height:0;align-self:center;display:grid;gap:10px;position:relative;margin-top:26px}
+.gal2 .tab{position:absolute;left:0;top:-26px;background:var(--co);color:var(--sl);font:700 10.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;z-index:2}
+.gal2 .gt{position:relative;display:block;width:100%;padding:0;border:0;cursor:zoom-in;overflow:hidden;background:#0b2558;border-radius:10px}
+.gal2 .gt .bl{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(22px) brightness(.6)}
+.gal2 .gt img{position:relative;width:100%;height:100%;object-fit:contain;display:block;transition:transform .35s}
+.gal2 .gt:hover img{transform:scale(1.04)}
+.gal2 .hero{aspect-ratio:4/3;box-shadow:-12px 12px 0 var(--ci)}
+.gal2 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.gal2 .sm{aspect-ratio:4/3}
+.gal2 .sm img{object-fit:cover}
+.gal2 .pl{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:28px}
+.gal2 .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(19,64,145,.62);color:#fff;font:300 clamp(24px,3cqw,36px) Montserrat}
+.gal2 .gt.em{cursor:default;display:grid;place-content:center;justify-items:center;gap:4px;text-align:center;color:#e8eefb;background:repeating-linear-gradient(135deg,#1a4a9a 0 14px,#17448f 14px 28px);padding:8px}
+.gal2 .gt.em .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ci);color:var(--co);font-size:18px;margin-bottom:4px}
+.gal2 .hero.em .ic{width:56px;height:56px;font-size:24px}
+.gal2 .gt.em b{font-size:12.5px;font-weight:700}
+.gal2 .gt.em small{font-size:11px;opacity:.75}
+.gal2 .sm.em b,.gal2 .sm.em small{display:none}
+.gal2.side{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px}
+.gal2.side .hero{grid-column:1;grid-row:1;aspect-ratio:990/1400;box-shadow:-12px 12px 0 var(--ci)}
+.gal2.side .hero img{object-fit:cover}
+.gal2.side .row3{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));margin:0;gap:10px}
+.gal2.side .row3 .sm{aspect-ratio:auto;height:100%}
+.gal2.side .row3 .sm{min-height:0}
+.gal2.side .row3 .sm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.gal2.side .hint{grid-column:1/-1}
+.gal2 .hint{margin:2px 0 0;text-align:right;font-size:12.5px;color:#4a567c}
+.lbx{position:fixed;inset:0;z-index:100;background:#071530;display:grid;grid-template-columns:72px minmax(0,1fr) 72px;grid-template-rows:minmax(0,1fr) auto;align-items:center;padding:56px 8px 16px}
+.lbx[hidden]{display:none}
+.lbx figure{grid-column:2;grid-row:1;margin:0;width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.lbx figure img,.lbx figure video{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 140px);max-height:calc(100dvh - 140px);object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lbx .lv,.lbx .x{width:48px;height:48px;border-radius:50%;border:0;background:var(--sl);color:var(--co);font:700 26px/1 Montserrat;cursor:pointer;justify-self:center}
+.lbx .pv{grid-column:1;grid-row:1}.lbx .nx{grid-column:3;grid-row:1}
+.lbx .lv:hover,.lbx .x:hover{background:var(--ci)}
+.lbx .x{position:absolute;right:12px;top:8px;width:42px;height:42px}
+.lbx .lc{grid-column:1/-1;grid-row:2;margin:12px auto 0;max-width:900px;display:flex;justify-content:center;align-items:baseline;gap:16px;color:var(--sl);font-size:14px;text-align:center}
+.lbx .lc b{color:var(--ci);font-weight:800;letter-spacing:.08em;white-space:nowrap}
+@media (max-width:640px){.lbx{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto auto;padding:56px 8px 14px}.lbx figure{grid-column:1/-1}.lbx figure img,.lbx figure video{max-height:calc(100dvh - 200px)}.lbx .pv{grid-column:1;grid-row:3;justify-self:end;margin-right:10px}.lbx .nx{grid-column:2;grid-row:3;justify-self:start;margin-left:10px}.lbx .lc{grid-row:2;flex-direction:column;align-items:center;gap:4px;margin:12px 6px 12px}}
+.pj .big{position:relative;min-height:340px}
+.pj .big .ph{position:absolute;inset:0}
+.pj .big.alb{display:flex;flex-direction:column;min-height:0;align-self:center;position:relative;margin:26px 0 0 16px}
+.alb .tab{position:absolute;left:0;top:-26px;background:var(--co);color:var(--sl);font:700 10.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px}
+.alb .frm{position:relative;background:#fff;padding:8px;box-shadow:-14px 14px 0 var(--ci)}
+.alb .frm::after{content:"";position:absolute;right:-10px;top:-10px;width:26px;height:26px;border-radius:50%;background:var(--co);box-shadow:0 0 0 3px var(--sl)}
+.alb .trk{aspect-ratio:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none;background:var(--co)}
+.alb .trk::-webkit-scrollbar{display:none}
+.alb .trk:focus-visible{box-shadow:0 0 0 3px var(--ci)}
+.alb .sl{flex:0 0 100%;min-width:0;margin:0;position:relative;scroll-snap-align:start;display:flex}
+.alb .sl{overflow:hidden}
+.alb .sl .bl{position:absolute;inset:-30px;background:center/cover no-repeat;filter:blur(22px) brightness(.6) saturate(1.1)}
+.alb .sl img,.alb .sl video{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+.alb .sl video{background:#0b2558}
+.alb .sl .ph{position:static;flex:1;gap:6px;align-content:center;font-weight:600;background:repeating-linear-gradient(135deg,#1a4a9a 0 14px,#17448f 14px 28px);color:#e8eefb}
+.alb .sl .ph .ic{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--ci);color:var(--co);font-size:22px;margin:0 auto 6px}
+.alb .sl .ph small{display:block;font-weight:500;font-size:11.5px;opacity:.75}
+.alb figcaption{display:none}
+.alb .nav{position:absolute;top:calc(50% - 22px);width:44px;height:44px;border-radius:50%;border:0;background:var(--sl);color:var(--co);font:700 24px/1 Montserrat;cursor:pointer;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.alb .nav:hover{background:var(--ci)}
+.alb .pv{left:16px}.alb .nx{right:16px}
+.alb .cb{display:flex;align-items:center;gap:10px;margin:22px 0 0 0;min-height:24px}
+.alb .ty{font:800 10px Montserrat;letter-spacing:.12em;text-transform:uppercase;background:var(--ci);color:var(--co);padding:3px 7px;flex:none}
+.alb .cx{flex:1;font-size:13px;font-weight:600;color:var(--co);line-height:1.35}
+.alb .ct{font:800 13px Montserrat;color:var(--co);letter-spacing:.08em;flex:none}
+.alb .ds{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.alb .ds button{position:relative;width:52px;height:52px;border:2px solid transparent;padding:0;cursor:pointer;background:#dfe5f2 center/cover;opacity:.55;transition:opacity .2s,transform .2s}
+.alb .ds button:hover{opacity:.9}
+.alb .ds button.v::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.alb .ds button.on{opacity:1;border-color:var(--co);transform:translateY(-3px)}
+.pj .small{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:clamp(16px,2.6cqw,30px)}
+.pj .small.one{grid-template-columns:minmax(0,1fr)}
+.ttb{align-self:center;background:var(--co);padding:clamp(14px,2.4cqw,26px);padding-top:clamp(26px,3cqw,34px);box-shadow:-12px 12px 0 var(--ci);margin:26px 0 22px 12px;min-height:0!important}
+.ttb .tab{position:absolute;left:0;top:-26px;background:var(--co);color:var(--sl);font:700 10.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;z-index:2}
+.ttb .chn{border-radius:12px;overflow:hidden;border:1px solid #2c3f6e}
+.ttb .chn img{display:block;width:100%;height:auto}
+.ttb .phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6cqw,16px);margin-top:clamp(12px,2cqw,20px);align-items:end}
+.ttb figure{margin:0;position:relative}
+.ttb .gt{position:relative;display:block;width:100%;padding:0;border:3px solid #0b0b0f;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#000;aspect-ratio:227/308;transition:translate .2s}
+.ttb .gt:hover{translate:0 -4px}
+.ttb .gt img{width:100%;height:100%;object-fit:cover;display:block}
+.ttb .top .gt{border-color:var(--ci);box-shadow:0 0 0 3px var(--ci)}
+.ttb .tv{position:absolute;top:-10px;z-index:2;left:50%;translate:-50% 0;background:var(--ci);color:var(--co);font:800 9.5px Montserrat;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;white-space:nowrap;border-radius:3px}
+.ttb figcaption{color:#dfe6f6;font-size:12px;line-height:1.35;margin-top:8px}
+.ttb figcaption b{display:block;color:var(--ci);font:800 clamp(15px,1.8cqw,20px)/1.1 Montserrat;margin-bottom:2px}
+.ttb figcaption b small{font:700 11px Montserrat;color:#dfe6f6;letter-spacing:.02em}
+.ttb .phs{padding-top:6px}
+.ttb .hint{color:#b9c6e6;font-size:11.5px;margin:14px 0 0;text-align:right}
+.pj .small .ph{aspect-ratio:3/4}
+.pj .small .si{width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block}
+.pj .kvf{align-self:center;position:relative;margin:14px 10px 18px 4px;background:#fff;padding:7px 7px 30px;rotate:-3deg;box-shadow:10px 12px 0 var(--co);transition:rotate .3s,translate .3s}
+.pj .kvf:hover{rotate:0deg;translate:0 -4px}
+.pj .kvf::before{content:"";position:absolute;right:-12px;top:-12px;width:30px;height:30px;border-radius:50%;background:var(--ci);box-shadow:0 0 0 3px var(--sl);z-index:2}
+.pj .kvf figcaption{position:absolute;left:9px;bottom:7px;font:700 10px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--co)}
+.pj .txt ul{margin:0 0 10px;padding-left:18px;font-size:13.5px}.pj .txt li{margin-bottom:5px}
+.pj .txt li b{color:var(--co);font-weight:700}
+.pj .meta{margin:10px 0 0}
+.kp{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.kp div{border-top:2px solid var(--co);padding-top:6px;min-width:120px}
+.kp b{display:block;font-weight:800;font-size:clamp(20px,2.4cqw,28px);color:var(--co);line-height:1.1}
+.kp span{font-size:12px;color:var(--mut)}
+.kp div:first-child b{background:linear-gradient(transparent 58%,var(--ci) 58%);display:inline}
+.kp div:first-child span{display:block}
+@container (max-width:760px){.pA .in,.pB .in{grid-template-columns:minmax(0,1fr)}.pB .big{order:-1}.pj .big{min-height:240px}}
+</style>
+<div id="projects" style="display:contents"></div>
+
+<!-- ===== AWARDS ("the client" layout) ===== -->
+<style>
+.aw .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5cqw,64px);align-items:center}
+.aw.rv .in{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.aw .band{left:62%;width:26%}
+.aw.rv .band{left:12%}
+.aw .c{position:relative;z-index:1}
+.aw .meta{margin-top:14px}
+.aw h3{margin:14px 0 8px;font-weight:800;text-transform:uppercase;color:var(--co);font-size:clamp(20px,2.6cqw,30px);line-height:1.12}
+.aw .lead2{font-size:14px;margin:0 0 10px;line-height:1.6}
+.aw .lab{margin:12px 0 6px;font-weight:700;color:var(--co);font-size:14px}
+.aw ul{margin:0;padding-left:18px;font-size:13.5px}.aw li{margin-bottom:5px}
+.aw li b{color:var(--co);font-weight:700}
+.aw .aws{margin-top:16px}
+.aw .k{margin-top:12px}
+.aw .fr{position:relative;padding-top:26px}
+.aw .fr .tab{position:absolute;left:0;top:0;background:var(--co);color:var(--sl);font:700 10.5px Montserrat;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;z-index:2}
+.aw .fr .ph{aspect-ratio:4/3;box-shadow:-12px 12px 0 var(--ci);display:grid;place-content:center;text-align:center;gap:4px}
+.aw .fr .ph small{font-size:11px;opacity:.7}
+.aw .fr .ph2{aspect-ratio:16/9;width:58%;margin:-14% 0 0 auto;position:relative;z-index:1;box-shadow:10px 10px 0 var(--co);border:6px solid #fff}
+.aw.rv .fr .ph2{margin:-14% auto 0 0;box-shadow:-10px 10px 0 var(--co)}
+.aw .fr .pi.wide{aspect-ratio:1600/1041}
+#awards .fr .ph2{margin-top:-4%;width:52%}
+.aw .fr .pi{padding:0;border:0;cursor:zoom-in;overflow:hidden;background:#fff;display:block;width:100%}
+.aw .fr .ph2.pi{width:58%;border:6px solid #fff}
+.aw .fr .pi img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .4s}
+.aw .fr .pi:hover img{scale:1.04}
+#shortfilm .fr .pst{width:58%;aspect-ratio:1077/1400}
+#shortfilm .fr .ph2{position:absolute;right:0;top:14%;margin:0;width:50%;aspect-ratio:1584/1184;box-shadow:10px 10px 0 var(--co)}
+#shortfilm .seal{top:auto;bottom:8%;right:2%;left:auto}
+.aw .seal{position:absolute;right:-14px;top:4px;z-index:3;width:clamp(78px,9cqw,104px);aspect-ratio:1;border-radius:50%;background:var(--ci);color:var(--co);display:grid;place-content:center;text-align:center;font:800 10px/1.15 Montserrat;letter-spacing:.1em;text-transform:uppercase;rotate:-12deg;box-shadow:0 0 0 4px var(--sl),0 0 0 6px var(--co)}
+.aw .seal b{font-size:clamp(24px,3cqw,32px);letter-spacing:0;line-height:1}
+.aw.rv .seal{rotate:10deg}
+@container (max-width:760px){.aw .in,.aw.rv .in{grid-template-columns:minmax(0,1fr)}.aw .band{display:none}.aw .seal{right:4px}}
+</style>
+<section class="pg aw" id="awards" data-label="Award · Hue Young Creatory">
+  <div class="band"></div>
+  <div class="in">
+    <div class="c">
+      <h2 class="tt"><i>award</i><b>Champion</b></h2>
+      <p class="sm meta"><b>Hue Young Creatory</b>Hue University of Economics · IMC competition</p>
+      <h3>“Ăn có Gu – Sống có Gốc”</h3>
+      <p class="lead2">IMC plan for An Nhiên Garden, a premium vegetarian restaurant: raise awareness among Gen Z and spark love for the homeland around National Day (2/9) and Mid-Autumn. I owned the whole process:</p>
+      <ul>
+        <li><b>Market research</b> — industry, Gen Z, competitors and brand with 4Ps, Porter's Five Forces, SWOT.</li>
+        <li><b>Survey of 105 people</b> to define the target audience.</li>
+        <li><b>Persona &amp; insight</b> on Truth – Tension – Motivation.</li>
+        <li><b>Big idea</b> “Ăn có Gu – Sống có Gốc”, tagline and key message.</li>
+        <li><b>3-phase IMC plan</b> — Trigger → Engagement → Amplify, online and offline.</li>
+        <li><b>Campaign products</b> — special menu, branded gift set, KOL/KOC plan.</li>
+        <li><b>KPIs, 3×3 risk matrix</b> and a 589.8M VND budget.</li>
+        <li><b>Final pitch</b> to the judges.</li>
+      </ul>
+      <div class="kp aws"><div><b>105</b><span>people surveyed</span></div><div><b>3</b><span>campaign phases</span></div></div>
+      <p class="sm k">Strategic planning · Market research · Consumer insight · Ideation · IMC · Risk &amp; budget · Presentation</p>
+    </div>
+    <div class="c fr">
+      <span class="tab">Award moment</span>
+      <button class="ph pi wide" data-lb="hyc" data-i="0" aria-label="Open award photo"><img src="img/hyc-award.webp" alt="Receiving the Champion award on stage at the Hue Young Creatory final" width="1600" height="1041" loading="lazy" ></button>
+      <span class="seal"><b>1st</b>Champion</span>
+      <button class="ph ph2 pi" data-lb="hyc" data-i="1" aria-label="Open pitch deck cover"><img src="img/hyc-deck.webp" alt="Cover of the IMC plan deck for An Nhiên Garden, “Ăn có Gu – Sống có Gốc”" width="1574" height="876" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="pg aw rv" id="shortfilm" data-label="Award · Short film">
+  <div class="band"></div>
+  <div class="in">
+    <div class="c fr">
+      <span class="tab">The film</span>
+      <button class="ph pi pst" data-lb="sf" data-i="0" aria-label="Open film poster"><img src="img/sf-poster.webp" alt="Official poster of the short film “Đây không phải mẹ tôi”, released 24.10.2023" width="1077" height="1400" loading="lazy"></button>
+      <span class="seal"><b>♥</b>Most favorite</span>
+      <button class="ph ph2 pi" data-lb="sf" data-i="1" aria-label="Open award photo"><img src="img/sf-award.webp" alt="Most Favorite Short Film award board (1,500,000 VND) and the Top 15 certificate, 5 Minutes Short Film Festival" width="1584" height="1184" loading="lazy"></button>
+    </div>
+    <div class="c">
+      <h2 class="tt"><i>award</i><b>Short film</b></h2>
+      <p class="sm meta"><b>Most Favorite Short Film</b>5 Minutes Short Film Festival · Season 2 · FPT University · Diamond sponsor Sony</p>
+      <h3>“Đây không phải mẹ tôi”</h3>
+      <p class="lead2">“This is not my mother” — a short film by our team, Song Song. It was named the festival’s Most Favorite Short Film and made the Top 15.</p>
+      <p class="lab">What I did</p>
+      <ul><li><b>Script</b> — co-developed the story and script.</li><li><b>Production logistics</b> — handled logistics for the shoot.</li></ul>
+      <div class="kp aws"><div><b>Top 15</b><span>films of the festival</span></div><div><b>1.5M VND</b><span>award prize</span></div><div><b>24.10.2023</b><span>release date</span></div></div>
+      <p class="sm k">Storytelling · Scriptwriting · Production · Teamwork</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT (closing "Portfolio" slide) ===== -->
+<style>
+.ct .in{display:grid;place-items:center;padding:clamp(24px,4.4cqw,64px)}
+.ct .wall{position:absolute;inset:clamp(24px,4.4cqw,64px);background:linear-gradient(160deg,#dfe6f3,#cdd7ec);overflow:hidden}
+.ct .wall img{position:absolute;right:6%;bottom:0;height:88%;width:auto;max-width:none;opacity:.95}
+.ct .box{position:relative;z-index:2;background:rgba(252,249,244,.94);padding:clamp(22px,3.4cqw,44px) clamp(24px,5cqw,64px);text-align:center;max-width:560px;margin-right:auto;margin-left:6%}
+.ct .box h2{font-weight:800;font-size:clamp(34px,5cqw,64px);text-transform:none}
+.ct .box .sub{font-weight:300;letter-spacing:.06em;color:var(--co);margin:4px 0 16px}
+.ct .lines{display:grid;gap:4px;font-size:14px}
+.ct .lines a{text-decoration:none;color:var(--co);font-weight:600}
+.ct .lines a:hover{text-decoration:underline}
+footer{max-width:1280px;margin:0 auto;padding:0 max(3vw,12px) 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--pa)}
+@container (max-width:700px){.ct .wall img{right:50%;translate:50% 0;opacity:.35}.ct .box{margin:0}}
+</style>
+<section class="pg ct ct2" id="contact" data-label="Contact">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="in">
+    <div class="pc">
+      <div class="pcf">
+        
+        <p class="kick">Thanks for scrolling — now</p>
+        <h2>Let's work <mark>together</mark></h2>
+        <p class="sub">Le Quang Huy</p>
+        <ul class="lines">
+          <li><span class="lb">Email</span><a href="mailto:lequanghuy3003@gmail.com">lequanghuy3003@gmail.com</a><button class="cpy" type="button" data-copy="lequanghuy3003@gmail.com">Copy</button></li>
+          <li><span class="lb">Phone</span><a href="tel:+84342982995">+84 342 982 995</a></li>
+          <li><span class="lb">Based</span><span>Ho Chi Minh City, Viet Nam</span></li>
+          <li><span class="lb">Social</span><a href="https://www.facebook.com/huy.quang.539720" target="_blank" rel="noopener" class="fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>Huy Quang<span class="ex" aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <figure class="ctf"><div class="cd"><i class="h a"></i><i class="h b"></i><i class="h c"></i><i class="h d"></i></div><img src="img/huy-sticker.webp" alt="Le Quang Huy in graduation gown" width="737" height="931" loading="lazy"><span class="hi">Hi! 👋</span></figure>
+  </div>
+</section>
+</main>
+<div class="lbx" id="lbx" hidden role="dialog" aria-modal="true" aria-label="Gallery"><button class="x" id="lbX" aria-label="Close">×</button><button class="lv pv" id="lbP" aria-label="Previous">‹</button><figure id="lbF"></figure><button class="lv nx" id="lbN" aria-label="Next">›</button><p class="lc"><span id="lbC"></span><b id="lbI"></b></p></div>
+<footer><span>Le Quang Huy · Portfolio 2026</span><a href="#top">Back to top ↑</a></footer>
+
+<script>
+{
+const P=[
+ {id:"climax",tl:[38,42],org:"Climax Creatology Agency",w:"agency",t:"Climax Creatology",logo:"img/climax-logo.png",url:"https://thinkclimax.com/",date:"03/2026 – 07/2026",role:"Strategic Planning Intern",tools:"Google Slides · Forms · Meta Business Suite · Calendar · Drive",
+  ctx:"A creative advertising agency internship on client projects across industries — Sony, Vietinbank, Häfele, Prudential, Aristino, Twilight and more.",
+  did:[["Consumer insight","data on behaviour, motivations and barriers to define each campaign's audience."],["Market analysis","trends, audience behaviour and competitor communication, synthesised into recommendations."],["Campaign direction","ideas and creative routes aligned with each client brief."],["Pitch decks","designed decks and turned client feedback around quickly."]],
+  st:[["6+","client brands"],["5 months","at a creative agency"]],brands:["Sony","Vietinbank","Häfele","Prudential","Aristino","Twilight"],gal:["Deck page","Team workshop"],
+  albT:"Client decks",albMode:"grid",album:[
+   {type:"img",src:"media/cx-sonydi.webp",cap:"Sony Digital Imaging · Full-year social campaign proposal · 04/2026"},
+   {type:"img",src:"media/cx-di-truth.webp",cap:"Sony Digital Imaging · Consumer truth from in-depth interviews & social observation"},
+   {type:"img",src:"media/cx-pe-persona.webp",cap:"Sony Personal Entertainment · Audience persona built on GWI data & social listening"},
+   {type:"img",src:"media/cx-pru-seg.webp",cap:"Prudential · User segmentation · three breadwinner segments"},
+   {type:"img",src:"media/cx-ari-frame.webp",cap:"Aristino · Campaign framework · 3 phases from awareness to conversion"},
+   {type:"img",src:"media/cx-trend.webp",cap:"Trend research · Sub-trend: curation of exquisite experiences"},
+   {type:"img",src:"media/cx-sonype.webp",cap:"Sony Personal Entertainment · PE Social FY2026 proposal · 04/2026"},
+   {type:"img",src:"media/cx-pru.webp",cap:"Prudential · PRUServices creative ideas · 04/2026"},
+   {type:"img",src:"media/cx-aristino.webp",cap:"Aristino · Summer campaign proposal · 03/2026"},
+   {type:"img",src:"media/cx-hafele.webp",cap:"Häfele · IMC 2026 proposal · 03/2026"},
+   {type:"img",src:"media/cx-vtb.webp",cap:"Vietinbank pitch · competitor comms review (ACB, phase by phase)"}],
+  simg:["media/cx-vtb.webp","Competitor communication review slide from the Vietinbank pitch, mapping ACB’s campaigns across two phases","Competitor review · Vietinbank pitch",1920,1080]},
+ {id:"cathifood",tl:[36,47,1],org:"CaThiFood · Graduation project",w:"campaign",t:"CaThiFood",date:"2026",role:"Campaign planning & content direction",tools:"Canva · Google Forms · Meta Business Suite · CapCut",
+  ctx:"CaThiFood is an FMCG brand of specialty gifts from Hội An, new to the specialty-gift market. The goal: raise brand awareness and recall within its target customers.",
+  did:[["Audience research","deep interviews and a survey to map habits, needs and touchpoints, then define persona and key insight."],["Communication strategy","objectives, core message, channels and creative direction."],["Phased content calendar","teasing → launch → sustain, each with its own goal, formats and schedule."],["Content production","scripts, shot lists and photoshoot plans to keep quality high."]],
+  st:[["15.5% → 45.7%","brand awareness"],["0.8% → 16%","brand recall"],["65.9K+","views"],["203","link clicks"]],gal:["Key visual","Photoshoot"],album:[
+   {type:"video",src:"media/cathifood-video.mp4",poster:"media/cathifood-video-poster.jpg",cap:"Campaign video"},
+   {type:"img",src:"media/cf-range.webp",cap:"Product range · “Mang đặc sản về sau chuyến đi Hội An”"},
+   {type:"img",src:"media/cf-thucqua.webp",cap:"Key visual · “Thức quà cảng thị”"},
+   {type:"img",src:"media/cf-chondung.webp",cap:"Social post · “Chọn đúng quà tốt”"},
+   {type:"img",src:"media/cf-chinchu.webp",cap:"Social post · “Chỉn chu để người trao nhẹ lòng”"},
+   {type:"img",src:"media/cf-venynguoitrao.webp",cap:"Social post · “Vẹn ý người trao”"},
+   {type:"img",src:"media/cf-minigame.webp",cap:"Engagement post · Minigame “Thức quà cảng thị”"}],
+  simg:["img/cathifood-kv.webp","CaThiFood key visual: a hand carrying the Ngọt Ngào Hội An gift box, headline “Thức quà cảng thị”"]},
+ {id:"htv",tl:[24,27],org:"HTV · Ho Chi Minh City Television",w:"media",t:"HTV – Ho Chi Minh Television",logo:"img/htv-logo.png",lw:1,date:"01/2025 – 04/2025",role:"Media Collaborator",tools:"Facebook · YouTube · video production",
+  ctx:"At the city's television station, supporting the editorial team on video content and running its digital channels.",
+  did:[["Video scripts","with editors for TV and the HTV Chuyên Đề YouTube channel."],["Filming & interviews","supported shoots and guest interviews."],["Official social channels","ran HTV's Facebook and YouTube: posting, engaging, tracking reach."],["Daily posts","wrote and designed posts on schedule."],["A50 coverage","filmed the 50th anniversary of national reunification."]],
+  st:[["2","official channels · YouTube & Facebook"],["A50","national event filmed"]],albT:"Behind the scenes",albMode:"grid",album:[
+   {type:"img",src:"media/htv-heli.webp",cap:"On board for the A50 flag-flying flight training"},
+   {type:"video",src:"media/htv-reel.mp4",poster:"media/htv-reel-poster.jpg",cap:"Reel · La Cà Phố: exploring Dinh Xã Tây (City Hall)"},
+   {type:"video",src:"media/htv-tod.mp4",poster:"media/htv-tod-poster.jpg",cap:"Report · TOD: opportunities and challenges for Ho Chi Minh City"},
+   {type:"img",src:"media/htv-script-1.webp",cap:"Script · La Cà Phố – War Remnants Museum, co-written with Dũng Lê (p.1)"},
+   {type:"img",src:"media/htv-script-2.webp",cap:"Script · La Cà Phố – War Remnants Museum, shot-by-shot rundown (p.2)"},
+   {type:"img",src:"media/htv-cockpit.webp",cap:"Filming from the cockpit"},
+   {type:"img",src:"media/htv-poster.webp",cap:"Livestream poster · flag-flying flight training, HTV Chuyên Đề"},
+   {type:"img",src:"media/htv-humanitarian.webp",cap:"Livestream poster · Humanitarian Month 2025 launch"},
+   {type:"img",src:"media/htv-interview.webp",cap:"Press interview with the HTV crew"},
+   {type:"img",src:"media/htv-studio.webp",cap:"Studio talk show · “50 năm Khát vọng mùa xuân”"},
+   {type:"img",src:"media/htv-calendar.webp",cap:"Weekly content calendar for HTV's channels"},
+   {type:"img",src:"media/htv-gear.webp",cap:"On the go with HTV gear"}],
+  simg:["img/htv-cert.webp","HTV certificate of completion for Le Quang Huy’s enterprise semester, 15/01 – 25/04/2025","Certificate",800,1180],kpx:[{v:"2",k:"Official channels managed",d:"YouTube · Facebook"},{v:"A50",k:"National celebration filmed",d:"50 years of the Liberation of the South & national reunification — the national parade and march in Ho Chi Minh City, 30/4/2025."}],gal:["On set","A50 filming"]},
+ {id:"olympic",org:"Olympic Event · FPT University",w:"event",t:"Olympic",date:"Student event",role:"Media Plan Leader",tools:"Facebook",
+  ctx:"The university's Olympic event needed communication to draw students in and build engagement on social media.",
+  did:[["Media plan","objectives, audience, channels (mainly Facebook), timeline and roles."],["Content","announcements, teasers, activity posts, event photos and videos."],["Team management","coordinated work, tracked progress, ran regular meetings."],["Agile changes","reworked plan and content when things shifted."]],
+  st:[["20,000+","Facebook reach & engagement"],["500+","participants"]],albT:"Event gallery",albMode:"grid",albLayout:"side",album:[
+   {type:"img",src:"media/ol-171.webp",cap:"Recap post · 171 registrations, 548 athletes"},
+   {type:"img",src:"media/ol-prize.webp",cap:"Prize pool post · 76 million VND"},
+   {type:"img",src:"media/ol-schedule.webp",cap:"Competition schedule post"},
+   {type:"img",src:"media/ol-vovinam.webp",cap:"Vovinam match in action"},
+   {type:"img",src:"media/ol-opening.webp",cap:"Opening ceremony line-up"},
+   {type:"img",src:"media/ol-team.webp",cap:"Team photo at the football pitch"},
+   {type:"img",src:"media/ol-handball.webp",cap:"Women’s handball match"},
+   {type:"img",src:"media/ol-trophies.webp",cap:"Trophies & medals for the award ceremony"},
+   {type:"img",src:"media/ol-2days.webp",cap:"Countdown post · “2 days left” before registration closes"},
+   {type:"img",src:"media/ol-rules.webp",cap:"Rules post"},
+   {type:"img",src:"media/ol-soccer.webp",cap:"Sport intro post · Soccer"},
+   {type:"img",src:"media/ol-vovinam-post.webp",cap:"Sport intro post · Vovinam"},
+   {type:"img",src:"media/ol-basketball.webp",cap:"Sport intro post · Women’s handball"},
+   {type:"img",src:"media/ol-final.webp",cap:"Match-day post · Football final"}],
+  simg:["img/olympic-poster.webp","Official poster of Olympic Quy Nhon A.I Campus 2024, FPT University","Event poster",1018,1440],gal:["Event poster","On the day"]},
+ {id:"tiktok",tl:[20,21],org:"TikTok · “Ăn uống gì nào”",w:"content",t:"Food TikTok",date:"09/2024 – 10/2024",role:"Scriptwriter & VJ",tools:"TikTok",
+  ctx:"A TikTok channel reviewing places to eat and promoting brands large and small in Quy Nhơn.",
+  did:[["Scripts for 3 videos","built on platform trends — sounds, formats, openers — to hook viewers fast."],["On-screen VJ","hosted the videos with a friendly, relatable tone."]],
+  st:[["58.6K","views across 3 videos"],["3","videos scripted & hosted"]],gal:["Video still","Filming"],nosm:1,
+  albMode:"tt",chan:"media/tt-channel.webp",album:[
+   {type:"img",src:"media/tt-v1.webp",cap:"Black Friday brownie, 30% off",v:"13.8K"},
+   {type:"img",src:"media/tt-v2.webp",cap:"Jollibee 7-item combo for 99K",v:"26.3K",top:1},
+   {type:"img",src:"media/tt-v3.webp",cap:"Hot chè & soy milk combo from 8K",v:"18.5K"}]},
+ {id:"admissions",tl:[1,14],org:"FPT University",w:"outreach",t:"Admissions",date:"02/2023 – 03/2024",role:"Admissions Collaborator",tools:"Social media · events · school visits",
+  ctx:"FPT University needed to reach and attract potential students in admissions season; I worked on prospecting and welcoming candidates.",
+  did:[["Prospecting","found and screened students via social media, schools, events and consulting."],["School roadshows","presented at high schools in nearby provinces and collected student data."],["Open Day guide","welcomed students, led tours, answered questions."],["Large-scale ops","3,000+ visitors a week for two months, flowing smoothly."]],
+  st:[["3,000+","visitors a week"],["2 months","of Open Days"]],gal:["Open Day","School roadshow"],
+  albT:"In the field",albMode:"grid",album:[
+   {type:"img",src:"media/ad-team.webp",cap:"Open Day welcome desk · the admissions team & mascots"},
+   {type:"img",src:"media/ad-roadshow.webp",cap:"School roadshow · signing up students at a high school"},
+   {type:"img",src:"media/ad-tour.webp",cap:"Campus tour with a visiting high-school group"},
+   {type:"img",src:"media/ad-ai.webp",cap:"Open Day hands-on class · Artificial Intelligence"},
+   {type:"img",src:"media/ad-crowd.webp",cap:"Roadshow Q&A with high-school students"},
+   {type:"img",src:"media/ad-hoixuan.webp",cap:"Hội Xuân FPTU · 08/01/2023"},
+   {type:"img",src:"media/ad-booth.webp",cap:"Club booth · photography experience"}],
+  simg:["img/ad-timeline.webp","Open Day visitor badge with the day’s timeline, 31/3/2024","Open Day · 31/3/2024",860,1147]}
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const n2=i=>String(i+1).padStart(2,"0");
+const ARW='<svg class="arw" viewBox="0 0 12 16" aria-hidden="true"><path d="M0 0V14L4 10.4 6.8 16 9 15 6.3 9.4H11.5Z"/></svg>';
+const SIG={cathifood:["img/cathifood-kv.webp","50% 40%"],climax:["media/cx-sonydi.webp","72% 40%"],htv:["media/htv-heli.webp","50% 45%"],olympic:["img/olympic-poster.webp","50% 30%"],tiktok:["media/tt-sig.webp","50% 30%"],admissions:["media/ad-team.webp","50% 45%"]};
+const xc=(p,i)=>`<a class="xc k${i%3}" href="#${p.id}" style="order:${i}"><span class="tb">${e(p.w)}</span><div class="pan"><i class="h a"></i><i class="h b"></i><i class="h c"></i><i class="h d"></i>${SIG[p.id]?`<span class="sgw"><img class="sig" src="${SIG[p.id][0]}" alt="" loading="lazy" style="object-position:${SIG[p.id][1]}"></span>`:""}<span class="nn" aria-hidden="true">${n2(i)}</span><span class="pill">${ARW}${e(String(p.t).split(" – ")[0])}</span></div><div class="cap"><strong>${e(p.org)}</strong><small>${e(p.role)} · ${e(p.date)}</small>${p.brands?`<span class="br">${p.brands.map(e).join(" · ")} &amp; more</span>`:""}</div></a>`;
+$("rows").innerHTML=[0,1,2].map(c=>`<div class="xcol">${[c,c+3].filter(i=>P[i]).map(i=>xc(P[i],i)).join("")}</div>`).join("");
+$("projects").innerHTML=P.map((p,i)=>{
+ const A=i%2===0;
+ const tp=String(p.t).split(" – "),tn=tp.length>1?`${e(tp[0])}<small class="st2">${e(tp[1])}</small>`:e(p.t);
+ const nm=p.url?`<a class="lk" href="${p.url}" target="_blank" rel="noopener">${e(p.t)}<span aria-hidden="true">↗</span></a>`:tn;
+ const title=`<div class="th">${p.logo?`<img class="lg${p.lw?" wd":""}" src="${p.logo}" alt="${e(p.t)} logo">`:""}<h2 class="tt"><i>${e(p.w)}</i><b>${nm}</b></h2></div><p class="sm meta"><b>Project ${n2(i)} · ${e(p.role)}</b>${e(p.org)} · ${e(p.date)}<br>${e(p.tools)}</p>`;
+ const txt=`<div class="txt"><p>${e(p.ctx)}</p><p class="lab">What I did</p><ul>${p.did.map(x=>`<li><b>${e(x[0])}:</b> ${e(x[1])}</li>`).join("")}</ul>${p.kpx?`<div class="kpx">${p.kpx.map(c=>`<div><b>${e(c.v)}</b><strong>${e(c.k)}</strong><span>${e(c.d)}</span></div>`).join("")}</div>`:`<div class="kp">${p.st.map(s=>`<div><b>${e(s[0])}</b><span>${e(s[1])}</span></div>`).join("")}</div>`}${p.brands?`<p class="sm brl"><b>Client brands</b>${p.brands.map(e).join(" · ")} &amp; more</p>`:""}</div>`;
+ const slide=(m,k)=>`<figure class="sl">${m.src?(m.type==="video"?`<video src="${m.src}" controls playsinline preload="metadata"${m.poster?` poster="${m.poster}"`:""}></video>`:`<span class="bl" style="background-image:url('${m.src}')"></span><img src="${m.src}" alt="${e(m.cap)}" loading="lazy">`):`<div class="ph"><span class="ic">${m.type==="video"?"▶":"＋"}</span>${e(m.cap)}<small>${m.type==="video"?"Video":"Photo"} · add later</small></div>`}<figcaption><b>${m.type==="video"?"Video":"Photo"}</b>${e(m.cap)}</figcaption></figure>`;
+ const th=m=>m.type==="video"?(m.poster||""):m.src;
+ const gi=(m,k,cls,extra)=>!m.src?`<div class="gt ${cls} em"><span class="ic">${m.type==="video"?"▶":"＋"}</span><b>${e(m.cap)}</b><small>${m.type==="video"?"Video":"Photo"} · add later</small>${extra||""}</div>`:`<button class="gt ${cls}" data-lb="${p.id}" data-i="${k}" aria-label="Open ${e(m.cap)}">${m.type==="video"?`<img src="${m.poster||""}" alt=""><span class="pl">▶</span>`:`<span class="bl" style="background-image:url('${m.src}')"></span><img src="${m.src}" alt="${e(m.cap)}" loading="lazy">`}${extra||""}</button>`;
+ const grid=p.album&&p.albMode==="grid"?`<div class="big gal2${p.albLayout?" "+p.albLayout:""}"><span class="tab">${e(p.albT||"Album")} · ${String(p.album.length).padStart(2,"0")}</span>${gi(p.album[0],0,"hero")}<div class="row3">${p.album.slice(1,4).map((m,k)=>gi(m,k+1,"sm",k===2&&p.album.length>4?`<span class="more">+${p.album.length-4}</span>`:"")).join("")}</div><p class="hint">Click any image to open the gallery · ${p.album.length} items</p></div>`:"";
+ const ttb=p.albMode==="tt"?`<div class="big ttb"><span class="tab">The channel · ${p.album.length} videos</span><div class="chn"><img src="${p.chan}" alt="“Ăn uống gì nào?” TikTok channel profile, Quy Nhơn" loading="lazy"></div><div class="phs">${p.album.map((m,k)=>`<figure${m.top?' class="top"':""}><button class="gt" data-lb="${p.id}" data-i="${k}" aria-label="Open ${e(m.cap)}"><img src="${m.src}" alt="${e(m.cap)}" loading="lazy"></button>${m.top?'<span class="tv">Top video</span>':""}<figcaption><b>${e(m.v)}<small> views</small></b>${e(m.cap)}</figcaption></figure>`).join("")}</div><p class="hint">Scripted &amp; hosted by me · click a video to enlarge</p></div>`:"";
+ const big=ttb?ttb:grid?grid:p.album?`<div class="big alb" data-n="${p.album.length}"><span class="tab">${e(p.albT||"Campaign album")} · ${String(p.album.length).padStart(2,"0")}</span><div class="frm"><div class="trk" tabindex="0" aria-label="${e(p.t)} album" style="aspect-ratio:${p.albAR||"1"}">${p.album.map(slide).join("")}</div><button class="nav pv" aria-label="Previous">‹</button><button class="nav nx" aria-label="Next">›</button></div><div class="cb"><span class="ty"></span><span class="cx"></span><span class="ct">01 / ${String(p.album.length).padStart(2,"0")}</span></div><div class="ds">${p.album.map((m,k)=>`<button aria-label="Go to item ${k+1}" class="${m.type==="video"?"v":""}" style="${th(m)?`background-image:url('${th(m)}')`:""}"></button>`).join("")}</div></div>`:`<div class="big"><div class="ph">${e(p.gal[0])}</div></div>`;
+ const left=`<div>${title}<div class="small${p.nosm?" one":""}">${p.nosm?"":p.simg?`<figure class="kvf"><img class="si" src="${p.simg[0]}" alt="${e(p.simg[1])}" width="${p.simg[3]||868}" height="${p.simg[4]||868}" style="aspect-ratio:${p.simg[3]||1}/${p.simg[4]||1}"><figcaption>${e(p.simg[2]||"Key visual")}</figcaption></figure>`:`<div class="ph">${e(p.gal[1])}</div>`}${txt}</div></div>`;
+ return `<section class="pg pj ${A?"pA":"pB"}" id="${p.id}" data-label="Project ${i+1}"><div class="in">${A?left+big:big+left}</div></section>`}).join("");
+
+document.querySelectorAll(".alb").forEach(al=>{
+  const tr=al.querySelector(".trk"),ds=[...al.querySelectorAll(".ds button")],ct=al.querySelector(".ct"),n=+al.dataset.n,pad=x=>String(x).padStart(2,"0");
+  const idx=()=>Math.round(tr.scrollLeft/tr.clientWidth);
+  const go=i=>{i=Math.max(0,Math.min(n-1,i));tr.scrollTo({left:i*tr.clientWidth,behavior:"smooth"})};
+  const ty=al.querySelector(".ty"),cx=al.querySelector(".cx"),caps=[...tr.querySelectorAll("figcaption")];
+  const upd=()=>{const i=idx();ds.forEach((d,k)=>d.classList.toggle("on",k===i));ct.textContent=pad(i+1)+" / "+pad(n);const f=caps[i];if(f){ty.textContent=f.querySelector("b").textContent;cx.textContent=f.textContent.slice(ty.textContent.length)}tr.querySelectorAll("video").forEach((v,k)=>{if(v.closest(".sl")!==tr.children[i])v.pause()})};
+  al.querySelector(".pv").addEventListener("click",()=>go(idx()-1));
+  al.querySelector(".nx").addEventListener("click",()=>go(idx()+1));
+  ds.forEach((d,k)=>d.addEventListener("click",()=>go(k)));
+  tr.addEventListener("keydown",ev=>{if(ev.key==="ArrowRight"){ev.preventDefault();go(idx()+1)}if(ev.key==="ArrowLeft"){ev.preventDefault();go(idx()-1)}});
+  let t;tr.addEventListener("scroll",()=>{clearTimeout(t);t=setTimeout(upd,80)});upd();
+});
+{const L=$("lbx"),F=$("lbF"),C=$("lbC"),I=$("lbI");let A=null,i=0,last=null;
+ const show=()=>{const m=A[i];F.innerHTML=m.type==="video"?`<video src="${m.src}" controls autoplay playsinline></video>`:`<img src="${m.src}" alt="${e(m.cap)}">`;C.textContent=m.cap;I.textContent=String(i+1).padStart(2,"0")+" / "+String(A.length).padStart(2,"0")};
+ const open=(id,k)=>{const XA={sf:[{type:"img",src:"img/sf-poster.webp",cap:"Official poster · “Đây không phải mẹ tôi” · released 24.10.2023"},{type:"img",src:"img/sf-award.webp",cap:"Most Favorite Short Film · 1,500,000 VND, plus the Top 15 certificate"}],hyc:[{type:"img",src:"img/hyc-award.webp",cap:"Champion · Hue Young Creatory final, on stage with the jury"},{type:"img",src:"img/hyc-deck.webp",cap:"IMC plan deck · An Nhiên Garden, “Ăn có Gu – Sống có Gốc”"}]};const al=(P.find(p=>p.id===id)||{}).album||XA[id];if(!al)return;A=al.filter(m=>m.src);k=A.indexOf(al[k]);if(k<0)return;i=k;last=document.activeElement;L.hidden=false;document.body.style.overflow="hidden";show();$("lbX").focus()};
+ const close=()=>{L.hidden=true;F.innerHTML="";document.body.style.overflow="";last&&last.focus()};
+ document.addEventListener("click",ev=>{const b=ev.target.closest("[data-lb]");if(b)open(b.dataset.lb,+b.dataset.i)});
+ $("lbX").addEventListener("click",close);
+ $("lbP").addEventListener("click",()=>{i=(i-1+A.length)%A.length;show()});
+ $("lbN").addEventListener("click",()=>{i=(i+1)%A.length;show()});
+ L.addEventListener("click",ev=>{if(ev.target===L)close()});
+ addEventListener("keydown",ev=>{if(L.hidden)return;if(ev.key==="Escape")close();if(ev.key==="ArrowRight")$("lbN").click();if(ev.key==="ArrowLeft")$("lbP").click()});}
+const secs=[...document.querySelectorAll(".pg")];
+secs.forEach((s,i)=>{const b=document.createElement("span");b.className="pn";b.textContent=n2(i)+" / "+secs.length;s.append(b)});
+
+const DEC={top:[1,"right:-12%;bottom:-26%",[["c","left:6%;bottom:12%",56],["c","left:11%;bottom:7%",20,1],["c","right:5%;top:12%",34,1]]],
+ intro:[1,"left:-14%;bottom:-20%",[["","right:4%;bottom:9%",46],["c","right:8%;bottom:5%",18,1]]],
+ education:[3,"right:-12%;top:-16%",[["","right:7%;top:8%",50],["c","right:4%;top:15%",20,1]]],
+ skills:[2,"left:-16%;bottom:-24%",[["c","left:5%;bottom:7%",56],["","left:11%;bottom:13%",18,1]]],
+ work:[5,"right:-14%;bottom:-22%",[["c","right:6%;bottom:10%",54],["","right:12%;bottom:6%",20,1]]],
+ cathifood:[6,"left:-12%;bottom:-20%",[["","left:4%;bottom:6%",44]]],
+ climax:[1,"right:-14%;top:-18%",[["","right:5%;top:7%",44]]],
+ htv:[3,"left:-14%;bottom:-20%",[["c","left:4%;bottom:6%",48]]],
+ olympic:[2,"right:-16%;top:-20%",[["c","right:5%;top:6%",44]]],
+ tiktok:[5,"left:-14%;bottom:-22%",[["","left:4%;bottom:6%",44]]],
+ admissions:[6,"right:-14%;bottom:-20%",[["","right:5%;bottom:9%",44]]],
+ awards:[1,"right:-16%;bottom:-24%",[["","right:4%;bottom:12%",46],["c","right:9%;bottom:8%",18,1]]],
+ shortfilm:[3,"right:-14%;top:-18%",[["","right:5%;top:7%",50],["c","right:10%;top:13%",18,1]]],
+ contact:[1,"left:-16%;top:-26%",[["c","left:4%;top:7%",48],["c","left:9%;top:13%",18,1]]]};
+const flip=st=>st.replace(/left|right|top|bottom/g,m=>({left:"right",right:"left",top:"bottom",bottom:"top"})[m]);
+const dotPos=st=>(/left/.test(st)?"left:0;":"right:0;")+(/top/.test(st)?"top:0;":"bottom:0;")+"--mx:"+(/left/.test(st)?"0%":"100%")+";--my:"+(/top/.test(st)?"0%":"100%");
+const ghPos=st=>(/left/.test(st)?"right:3%;":"left:3%;")+(/top/.test(st)?"bottom:-4%":"top:-4%");
+const VT=(a,b,side)=>`<span class="vt ${side}" aria-hidden="true"><span class="o">${a}</span><span class="s">${b}</span></span>`;
+const BGX={
+ intro:'<span class="bgx bg-grad"></span>',awards:'<span class="bgx bg-grad"></span>'};
+const SV=(cls,st,sz)=>`<svg class="spk ${cls}" style="${st};--s:${sz}px" aria-hidden="true"><use href="#spk"/></svg>`;
+secs.forEach(sec=>{const d=DEC[sec.id];if(!d)return;sec.insertAdjacentHTML("afterbegin",`<span class="grain" aria-hidden="true"></span>${["skills","climax","admissions"].includes(sec.id)?`<span class="pat p-${sec.id}" aria-hidden="true"></span>`:""}${BGX[sec.id]||""}<span class="dotf" style="${dotPos(d[1])}" aria-hidden="true"></span><span class="ghn" style="${ghPos(d[1])}" aria-hidden="true">${sec.id==="intro"?"":n2(secs.indexOf(sec))}</span><span class="orbw" style="${d[1]}" aria-hidden="true"><span class="orb o${d[0]}"></span><span class="orbit"></span></span>`+d[2].map(x=>SV(x[0]+(x[3]?" tw":""),x[1],x[2])).join(""));
+ const pn=sec.querySelector(".pn");if(pn)pn.insertAdjacentHTML("afterbegin",'<svg aria-hidden="true"><use href="#spk"/></svg>')});
+const deck=document.querySelector(".deck"),sts=secs.slice(0,-1).map((sc,i)=>{deck.insertAdjacentHTML("beforeend",`<div class="lnk" data-noi18n><svg class="st"><use href="#spk"/></svg><a class="nx" href="#${secs[i+1].id}"><span class="nn"></span><b></b><svg class="ar" viewBox="0 0 12 12"><path d="M6 1v10M2 7l4 4 4-4"/></svg></a></div>`);return deck.lastElementChild});
+const nxName=sc=>{const t=sc.querySelector(".tt");if(t){const i=t.querySelector("i"),b=t.querySelector("b");return [(i?i.textContent.trim():""),(b?b.firstChild&&b.firstChild.nodeType===3?b.firstChild.nodeValue.trim():b.textContent.trim():"")].filter(Boolean).join(" ")}const h=sc.querySelector("h2");return h?h.textContent.trim():sc.dataset.label};
+const placeSt=()=>{const r0=deck.getBoundingClientRect(),ribs=[...document.querySelectorAll(".rib")];secs.slice(0,-1).forEach((s,i)=>{const a=s.getBoundingClientRect(),b=secs[i+1].getBoundingClientRect(),el=sts[i];
+ el.style.display=ribs.some(r=>{const q=r.getBoundingClientRect();return q.top>=a.bottom-2&&q.bottom<=b.top+20})?"none":"";
+ el.style.top=(a.bottom-r0.top)+"px";el.style.height=(b.top-a.bottom)+"px";el.style.left=(a.left-r0.left)+"px";el.style.width=a.width+"px";
+ el.querySelector(".nn").textContent=String(i+2).padStart(2,"0");el.querySelector("b").textContent=nxName(secs[i+1])})};
+placeSt();new ResizeObserver(placeSt).observe(deck);
+
+document.documentElement.classList.add("js");
+/* ribbons */
+const RW=["Consumer insight","Storytelling","IMC planning","Content & scripts","Media planning","Pitch decks","Team & events"];
+const rib=(cls,words)=>{const one=words.map(w=>`<span>${e(w)}<svg aria-hidden="true"><use href="#spk"/></svg></span>`).join("");return `<div class="rib ${cls}" aria-hidden="true"><div class="tr">${one}${one}${one}${one}</div></div>`};
+$("top").insertAdjacentHTML("afterend",rib("",RW));
+$("contact").insertAdjacentHTML("beforebegin",rib("b",["Let’s work together","Open to marketing roles","Ho Chi Minh City","Insight · Story · Strategy"]));
+/* progress + parallax */
+document.body.insertAdjacentHTML("beforeend",'<div class="prog" aria-hidden="true"></div>');
+const prog=document.querySelector(".prog");let tk=0;
+const onScroll=()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const h=document.documentElement;prog.style.setProperty("--p",(h.scrollTop/(h.scrollHeight-h.clientHeight||1)).toFixed(4));
+ const vh=innerHeight;secs.forEach(sc=>{const r=sc.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const t=(r.top+r.height/2-vh/2)/vh;sc.style.setProperty("--py",(t*-60).toFixed(1)+"px");sc.style.setProperty("--gy",(t*40).toFixed(1)+"px")})})};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+/* reveal */
+const RS=".tt,.meta,.txt>*,.small>*,.big,.kp>div,.kpx>div,.wid ol.big li,.exp .xc,.aw .c>*,.edu .in>*>*,.itr .in>*>*,.wid .in>*>*:not(ol),.ct .in>*>*";
+document.querySelectorAll(RS).forEach(el=>{if(el.closest(".lbx")||el.classList.contains("tab"))return;el.classList.add("rvl");const sib=[...el.parentElement.children].filter(x=>x.classList.contains("rvl"));el.style.setProperty("--d",Math.min(sib.indexOf(el),8)*0.07+"s")});
+const rio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("shw");rio.unobserve(en.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rvl").forEach(el=>rio.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("seen");io2.unobserve(en.target)}}),{threshold:.15});
+secs.forEach(sc=>io2.observe(sc));
+/* count-up */
+const cu=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cu.unobserve(en.target);const b=en.target,txt=b.textContent.trim(),m=txt.match(/^([~]?)(\d{1,3}(?:,\d{3})*|\d+(?:\.\d+)?)([A-Za-z%+ ]*)$/);if(!m)return;
+ const raw=m[2],dec=(raw.split(".")[1]||"").length,com=raw.includes(","),tgt=parseFloat(raw.replace(/,/g,"")),t0=performance.now(),D=1300;
+ const fmt=v=>{let x=dec?v.toFixed(dec):Math.round(v).toString();if(com)x=Math.round(v).toLocaleString("en-US");return m[1]+x+m[3]};
+ const st=now=>{const k=Math.min(1,(now-t0)/D),ez=1-Math.pow(1-k,3);b.textContent=fmt(tgt*ez);if(k<1)requestAnimationFrame(st);else b.textContent=txt};requestAnimationFrame(st)}),{threshold:.6});
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)document.querySelectorAll(".kp b,.kpx b,.edu .st b,.exp .sv").forEach(b=>{if(!b.children.length)cu.observe(b)});
+/* cursor */
+if(matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
+ document.body.insertAdjacentHTML("beforeend",'<div class="cur" aria-hidden="true"><svg><use href="#spk"/></svg></div>');
+ const c=document.querySelector(".cur");let x=-99,y=-99,cx=x,cy=y;
+ addEventListener("pointermove",ev=>{x=ev.clientX;y=ev.clientY;c.classList.add("on");c.classList.toggle("hv",!!ev.target.closest("a,button,[data-lb],.gt"))});
+ document.addEventListener("pointerleave",()=>c.classList.remove("on"));
+ const lp=()=>{cx+=(x-cx)*.2;cy+=(y-cy)*.2;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(lp)};lp()}
+
+/* ── interactions v4 ── */
+(()=>{const RM=matchMedia("(prefers-reduced-motion:reduce)").matches,FINE=matchMedia("(pointer:fine)").matches;
+const top=$("top");top.insertAdjacentHTML("beforeend",'<a class="scrl" href="#intro" aria-label="Scroll to the intro"><i></i>Scroll</a>');
+if(FINE&&!RM){const st=top.querySelector(".stage");top.addEventListener("pointermove",ev=>{const r=top.getBoundingClientRect(),mx=(ev.clientX-r.left)/r.width-.5,my=(ev.clientY-r.top)/r.height-.5;st.querySelectorAll(":scope>*").forEach(el=>{el.style.setProperty("--mx",mx.toFixed(3));el.style.setProperty("--my",my.toFixed(3))})});
+ top.addEventListener("pointerleave",()=>top.querySelectorAll(".stage>*").forEach(el=>{el.style.setProperty("--mx",0);el.style.setProperty("--my",0)}));
+ document.querySelectorAll(".xc").forEach(c=>{const pan=c.querySelector(".pan");c.addEventListener("pointermove",ev=>{const r=pan.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;pan.style.setProperty("--ry",((x-.5)*14).toFixed(1)+"deg");pan.style.setProperty("--rx",((.5-y)*12).toFixed(1)+"deg");pan.style.setProperty("--gx",x*100+"%");pan.style.setProperty("--gy",y*100+"%")});c.addEventListener("pointerleave",()=>{pan.style.setProperty("--rx","0deg");pan.style.setProperty("--ry","0deg")})});
+ document.querySelectorAll(".cta,.cpy,.totop").forEach(b=>{b.classList.add("mag");b.addEventListener("pointermove",ev=>{const r=b.getBoundingClientRect();b.style.translate=`${((ev.clientX-r.left)/r.width-.5)*10}px ${((ev.clientY-r.top)/r.height-.5)*8}px`});b.addEventListener("pointerleave",()=>b.style.translate="")})}
+document.body.insertAdjacentHTML("beforeend",'<button class="totop" type="button" aria-label="Back to top"><svg class="r" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/></svg><svg class="a" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><div class="toast" role="status" aria-live="polite"><svg><use href="#spk"/></svg><span></span></div><div class="kbd" aria-hidden="true">Tip: press <b>↓</b> <b>↑</b> to jump between pages</div>');
+const tt=document.querySelector(".totop"),toast=document.querySelector(".toast"),kbd=document.querySelector(".kbd");
+tt.addEventListener("click",()=>scrollTo({top:0,behavior:RM?"auto":"smooth"}));
+let kshown=0;addEventListener("scroll",()=>{const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);tt.style.setProperty("--p",p.toFixed(3));tt.classList.toggle("on",h.scrollTop>innerHeight*.8);
+ if(!kshown&&h.scrollTop>innerHeight*.5){kshown=1;kbd.classList.add("on");setTimeout(()=>kbd.classList.remove("on"),4500)}},{passive:true});
+const say=t=>{toast.querySelector("span").textContent=t;toast.classList.add("on");clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove("on"),2200)};
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",ev=>{const v=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{say("Email copied — talk soon!");b.textContent="Copied ✓";setTimeout(()=>b.textContent="Copy",2000);
+ if(!RM)for(let k=0;k<10;k++){const a=k/10*Math.PI*2,d=40+Math.random()*30;document.body.insertAdjacentHTML("beforeend",`<svg class="burst" style="left:${ev.clientX-7}px;top:${ev.clientY-7}px;--bx:${Math.cos(a)*d}px;--by:${Math.sin(a)*d}px"><use href="#spk"/></svg>`);const el=document.body.lastElementChild;setTimeout(()=>el.remove(),850)}}).catch(()=>say("Email: "+v))}));
+addEventListener("keydown",ev=>{if(ev.target.closest("input,textarea,select")||ev.metaKey||ev.ctrlKey||ev.altKey)return;if(!$("lbx").hidden)return;
+ const k=ev.key;if(k!=="ArrowDown"&&k!=="ArrowUp"&&k!=="PageDown"&&k!=="PageUp")return;const nav=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav"))||64;
+ const ys=secs.map(x=>x.getBoundingClientRect().top-nav-12);let tgt=null;if(k==="ArrowDown"||k==="PageDown"){tgt=secs.find((x,i)=>ys[i]>40)}else{const prev=secs.filter((x,i)=>ys[i]<-40);tgt=prev[prev.length-1]}
+ if(tgt){ev.preventDefault();tgt.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})}});
+})();
+
+const dd=$("dd"),ddBtn=$("ddBtn"),menu=$("menu"),bg=$("burger");
+ddBtn.addEventListener("click",ev=>{ev.stopPropagation();const o=dd.classList.toggle("on");ddBtn.setAttribute("aria-expanded",o)});
+document.addEventListener("click",()=>{dd.classList.remove("on");ddBtn.setAttribute("aria-expanded","false")});
+bg.addEventListener("click",()=>{const o=menu.classList.toggle("open");bg.setAttribute("aria-expanded",o)});
+menu.addEventListener("click",ev=>{if(ev.target.closest("a")){menu.classList.remove("open");bg.setAttribute("aria-expanded","false")}});
+
+$("dots").innerHTML=secs.map(s=>`<li><a href="#${s.id}" title="${e(s.dataset.label)}" aria-label="${e(s.dataset.label)}"></a></li>`).join("");
+const dl=[...document.querySelectorAll("#dots a")];
+const setAct=id=>{
+  dl.forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+id));
+  ddBtn.classList.toggle("act",["work","awards"].includes(id)||P.some(p=>p.id===id));
+  document.querySelectorAll(".menu>a").forEach(a=>a.classList.toggle("act",a.getAttribute("href")==="#"+id));
+};
+const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting)setAct(x.target.id)})},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>io.observe(s));
+}
+
+/* ── i18n: EN / VI ── */
+(()=>{const $=id=>document.getElementById(id),secs=[...document.querySelectorAll(".pg")];const VI={"About": "Giới thiệu", "Education": "Học vấn", "Skills": "Kỹ năng", "Experience": "Kinh nghiệm", "Contact": "Liên hệ", "My experience": "Tổng quan kinh nghiệm", "CaThiFood campaign": "Chiến dịch CaThiFood", "HTV Television": "Đài Truyền hình HTV", "Olympic Event FPT": "Sự kiện Olympic FPT", "FPT Admissions": "Tuyển sinh FPT", "Short film award": "Giải thưởng phim ngắn", "A portfolio by Le Quang Huy": "Portfolio của Lê Quang Huy", "Hi! I’m Quang Huy": "Xin chào! Mình là Quang Huy", "Strategic planning": "Hoạch định chiến lược", "Consumer insight": "Insight người tiêu dùng", "Content & scripts": "Nội dung & kịch bản", "Media planning": "Lên kế hoạch media", "Events & community": "Sự kiện & cộng đồng", "Class of 2026": "Tân cử nhân 2026", "Exploring the outside and inside world through my lens": "Khám phá thế giới bên ngoài lẫn bên trong qua lăng kính của riêng mình", "Scroll": "Cuộn xuống", "Storytelling": "Kể chuyện thương hiệu", "IMC planning": "Lập kế hoạch IMC", "Pitch decks": "Pitch deck", "Team & events": "Đội nhóm & sự kiện", "Let’s work together": "Cùng hợp tác nhé", "Open to marketing roles": "Sẵn sàng cho vị trí marketing", "Ho Chi Minh City": "TP. Hồ Chí Minh", "Insight · Story · Strategy": "Insight · Câu chuyện · Chiến lược", "hello": "xin chào", "Hello, I'm": "Xin chào, mình là", "— I connect audiences and brands through": "— người kết nối khách hàng với thương hiệu bằng", "and": "và", "stories": "những câu chuyện", "Recent graduate from FPT University majoring in Multimedia Communication, with a strong passion for content creation, planning, nature and travel.": "Tân cử nhân ngành Truyền thông Đa phương tiện tại Đại học FPT. Mình mê làm nội dung, thích lên kế hoạch, và luôn tìm cảm hứng từ thiên nhiên và những chuyến đi.", "Proactive and detail-oriented, with hands-on experience in social content, consumer research, campaign planning and collaborative projects — eager to grow in a dynamic, creative marketing environment.": "Chủ động, kỹ tính đến từng chi tiết, đã có kinh nghiệm thực chiến với nội dung mạng xã hội, nghiên cứu người tiêu dùng, lên kế hoạch chiến dịch và làm việc nhóm. Mình muốn tiếp tục phát triển trong một môi trường marketing năng động và sáng tạo.", "Based in": "Nơi sống", "Vietnam": "Việt Nam", "Languages": "Ngoại ngữ", "English": "Tiếng Anh", "Chinese": "Tiếng Trung", "Intermediate": "Trung cấp", "Focus": "Định hướng", "Communication & management": "Truyền thông & quản lý", "FPT University": "Đại học FPT", "Bachelor of Multimedia Communication — FPT University HCMC": "Cử nhân Truyền thông Đa phương tiện — Đại học FPT TP.HCM", "Honorable Student every semester.": "Đạt thành tích Sinh viên giỏi tất cả các kỳ học.", "Graduation project: the CaThiFood branding campaign, which lifted brand awareness from 15.5% to 45.7%.": "Đồ án tốt nghiệp: chiến dịch thương hiệu CaThiFood, nâng mức độ nhận biết thương hiệu từ 15.5% lên 45.7%.", "Certificates & languages": "Chứng chỉ & ngoại ngữ", "Social Media Marketing (Coursera) · English IELTS 6.5 · Intermediate Chinese.": "Social Media Marketing (Coursera) · Tiếng Anh IELTS 6.5 · Tiếng Trung trung cấp.", "Six things I bring to a brand team — from finding the": "Sáu thế mạnh mình mang đến cho một đội ngũ thương hiệu — từ đào ra", "to pitching the": ", thuyết phục bằng", "idea": "ý tưởng", "and making the content happen.": ", cho đến hiện thực hoá nội dung.", "Tools": "Công cụ", "Design": "Thiết kế", "Video": "Dựng video", "Social": "Mạng xã hội", "Decks": "Slide", "Surveys": "Khảo sát", "Files": "Lưu trữ", "Planning": "Lịch làm việc", "Strongest skill": "Thế mạnh nhất", "Surveys, deep interviews, persona and insight (Truth – Tension – Motivation).": "Khảo sát, phỏng vấn sâu, xây dựng persona và insight (Truth – Tension – Motivation).", "Market research": "Nghiên cứu thị trường", "Industry, trend and competitor analysis with 4Ps, Porter's Five Forces, SWOT.": "Phân tích ngành, xu hướng và đối thủ bằng 4P, 5 áp lực cạnh tranh của Porter, SWOT.", "Big idea, phased campaigns, content calendars, KPIs, risk and budget.": "Big idea, chiến dịch theo từng giai đoạn, content calendar, KPI, quản trị rủi ro và ngân sách.", "Scripts for TV, YouTube and TikTok; on-screen hosting; daily social posts.": "Viết kịch bản cho TV, YouTube, TikTok; dẫn dắt trước ống kính; bài đăng mạng xã hội hằng ngày.", "Designing decks and presenting to clients and judges.": "Thiết kế deck và thuyết trình trước khách hàng, ban giám khảo.", "Leading teams, timelines and large-scale event operations.": "Dẫn dắt đội nhóm, quản lý timeline và vận hành sự kiện quy mô lớn.", "Six projects across agency strategy, brand campaigns, broadcast media and community events.": "Sáu dự án trải dài từ chiến lược tại agency, chiến dịch thương hiệu, truyền hình đến sự kiện cộng đồng.", "agency": "agency", "event": "sự kiện", "campaign": "chiến dịch", "content": "nội dung", "media": "truyền thông", "outreach": "tuyển sinh", "Strategic Planning Intern · 03/2026 – 07/2026": "Thực tập sinh Strategic Planning · 03/2026 – 07/2026", "Sony · Vietinbank · Häfele · Prudential · Aristino · Twilight & more": "Sony · Vietinbank · Häfele · Prudential · Aristino · Twilight và nhiều hơn nữa", "Olympic Event · FPT University": "Sự kiện Olympic · Đại học FPT", "Media Plan Leader · Student event": "Trưởng nhóm Media Plan · Sự kiện sinh viên", "CaThiFood · Graduation project": "CaThiFood · Đồ án tốt nghiệp", "Campaign planning & content direction · 2026": "Lên kế hoạch chiến dịch & định hướng nội dung · 2026", "Scriptwriter & VJ · 09/2024 – 10/2024": "Biên kịch & VJ · 09/2024 – 10/2024", "HTV · Ho Chi Minh City Television": "HTV · Đài Truyền hình TP.HCM", "Media Collaborator · 01/2025 – 04/2025": "Cộng tác viên truyền thông · 01/2025 – 04/2025", "Admissions": "Tuyển sinh", "Admissions Collaborator · 02/2023 – 03/2024": "Cộng tác viên tuyển sinh · 02/2023 – 03/2024", "What I did": "Mình đã làm gì", "Click any image to open the gallery · 11 items": "Bấm vào ảnh bất kỳ để mở album · 11 ảnh", "Click any image to open the gallery · 12 items": "Bấm vào ảnh bất kỳ để mở album · 12 mục", "Click any image to open the gallery · 14 items": "Bấm vào ảnh bất kỳ để mở album · 14 ảnh", "Click any image to open the gallery · 7 items": "Bấm vào ảnh bất kỳ để mở album · 7 ảnh", "Project 01 · Strategic Planning Intern": "Dự án 01 · Thực tập sinh Strategic Planning", "Climax Creatology Agency · 03/2026 – 07/2026": "Climax Creatology Agency · 03/2026 – 07/2026", "Competitor review · Vietinbank pitch": "Phân tích đối thủ · pitch Vietinbank", "A creative advertising agency internship on client projects across industries — Sony, Vietinbank, Häfele, Prudential, Aristino, Twilight and more.": "Thực tập tại một agency quảng cáo sáng tạo, tham gia dự án của khách hàng thuộc nhiều ngành hàng — Sony, Vietinbank, Häfele, Prudential, Aristino, Twilight và nhiều thương hiệu khác.", "Consumer insight:": "Insight người tiêu dùng:", "data on behaviour, motivations and barriers to define each campaign's audience.": "đào sâu dữ liệu về hành vi, động lực và rào cản để xác định đúng đối tượng cho từng chiến dịch.", "Market analysis:": "Phân tích thị trường:", "trends, audience behaviour and competitor communication, synthesised into recommendations.": "tổng hợp xu hướng, hành vi khán giả và truyền thông của đối thủ thành đề xuất cụ thể.", "Campaign direction:": "Định hướng chiến dịch:", "ideas and creative routes aligned with each client brief.": "đề xuất ý tưởng và hướng sáng tạo bám sát brief của từng khách hàng.", "Pitch decks:": "Pitch deck:", "designed decks and turned client feedback around quickly.": "thiết kế deck và chỉnh sửa nhanh theo góp ý của khách hàng.", "client brands": "thương hiệu khách hàng", "5 months": "5 tháng", "at a creative agency": "tại agency sáng tạo", "Client brands": "Khách hàng tiêu biểu", "Client decks · 11": "Deck khách hàng · 11", "Campaign album · 07": "Album chiến dịch · 07", "Campaign video": "Video chiến dịch", "Photo": "Ảnh", "Product range · “Mang đặc sản về sau chuyến đi Hội An”": "Dòng sản phẩm · “Mang đặc sản về sau chuyến đi Hội An”", "Social post · “Chọn đúng quà tốt”": "Bài đăng · “Chọn đúng quà tốt”", "Social post · “Chỉn chu để người trao nhẹ lòng”": "Bài đăng · “Chỉn chu để người trao nhẹ lòng”", "Social post · “Vẹn ý người trao”": "Bài đăng · “Vẹn ý người trao”", "Engagement post · Minigame “Thức quà cảng thị”": "Bài tương tác · Minigame “Thức quà cảng thị”", "Project 02 · Campaign planning & content direction": "Dự án 02 · Lên kế hoạch chiến dịch & định hướng nội dung", "CaThiFood · Graduation project · 2026": "CaThiFood · Đồ án tốt nghiệp · 2026", "CaThiFood is an FMCG brand of specialty gifts from Hội An, new to the specialty-gift market. The goal: raise brand awareness and recall within its target customers.": "CaThiFood là thương hiệu FMCG chuyên quà đặc sản Hội An, còn khá mới trên thị trường quà tặng đặc sản. Mục tiêu: tăng độ nhận biết và khả năng ghi nhớ thương hiệu trong nhóm khách hàng mục tiêu.", "Audience research:": "Nghiên cứu khách hàng:", "deep interviews and a survey to map habits, needs and touchpoints, then define persona and key insight.": "phỏng vấn sâu kết hợp khảo sát để nắm thói quen, nhu cầu và điểm chạm, từ đó xác định persona và key insight.", "Communication strategy:": "Chiến lược truyền thông:", "objectives, core message, channels and creative direction.": "mục tiêu, thông điệp chủ đạo, kênh truyền thông và định hướng sáng tạo.", "Phased content calendar:": "Content calendar theo giai đoạn:", "teasing → launch → sustain, each with its own goal, formats and schedule.": "teasing → launch → sustain, mỗi giai đoạn có mục tiêu, định dạng và lịch đăng riêng.", "Content production:": "Sản xuất nội dung:", "scripts, shot lists and photoshoot plans to keep quality high.": "viết kịch bản, shot list và kế hoạch chụp để giữ chất lượng đồng đều.", "brand awareness": "nhận biết thương hiệu", "brand recall": "ghi nhớ thương hiệu", "views": "lượt xem", "link clicks": "lượt nhấp link", "Ho Chi Minh Television": "Đài Truyền hình TP. Hồ Chí Minh", "Project 03 · Media Collaborator": "Dự án 03 · Cộng tác viên truyền thông", "HTV · Ho Chi Minh City Television · 01/2025 – 04/2025": "HTV · Đài Truyền hình TP.HCM · 01/2025 – 04/2025", "Facebook · YouTube · video production": "Facebook · YouTube · sản xuất video", "Certificate": "Giấy chứng nhận", "At the city's television station, supporting the editorial team on video content and running its digital channels.": "Hỗ trợ ban biên tập của đài truyền hình thành phố sản xuất nội dung video và vận hành các kênh số.", "Video scripts:": "Kịch bản video:", "with editors for TV and the HTV Chuyên Đề YouTube channel.": "cùng biên tập viên viết kịch bản cho chương trình TV và kênh YouTube HTV Chuyên Đề.", "Filming & interviews:": "Quay phim & phỏng vấn:", "supported shoots and guest interviews.": "hỗ trợ ekip ghi hình và phỏng vấn khách mời.", "Official social channels:": "Kênh chính thức:", "ran HTV's Facebook and YouTube: posting, engaging, tracking reach.": "vận hành Facebook và YouTube của HTV: đăng bài, tương tác, theo dõi lượt tiếp cận.", "Daily posts:": "Bài đăng hằng ngày:", "wrote and designed posts on schedule.": "viết và thiết kế bài đăng đúng lịch.", "A50 coverage:": "Tác nghiệp A50:", "filmed the 50th anniversary of national reunification.": "ghi hình Đại lễ kỷ niệm 50 năm Thống nhất đất nước.", "Official channels managed": "Kênh chính thức phụ trách", "National celebration filmed": "Đại lễ quốc gia đã ghi hình", "50 years of the Liberation of the South & national reunification — the national parade and march in Ho Chi Minh City, 30/4/2025.": "50 năm Giải phóng miền Nam, thống nhất đất nước — lễ diễu binh, diễu hành tại TP.HCM ngày 30/4/2025.", "Behind the scenes · 12": "Hậu trường · 12", "Event gallery · 14": "Album sự kiện · 14", "Project 04 · Media Plan Leader": "Dự án 04 · Trưởng nhóm Media Plan", "Olympic Event · FPT University · Student event": "Sự kiện Olympic · Đại học FPT · Sự kiện sinh viên", "Event poster": "Poster sự kiện", "The university's Olympic event needed communication to draw students in and build engagement on social media.": "Giải Olympic của trường cần một kế hoạch truyền thông đủ sức kéo sinh viên tham gia và tạo tương tác trên mạng xã hội.", "Media plan:": "Media plan:", "objectives, audience, channels (mainly Facebook), timeline and roles.": "mục tiêu, đối tượng, kênh (chủ lực là Facebook), timeline và phân vai.", "Content:": "Nội dung:", "announcements, teasers, activity posts, event photos and videos.": "thông báo, teaser, bài hoạt động, ảnh và video sự kiện.", "Team management:": "Quản lý đội nhóm:", "coordinated work, tracked progress, ran regular meetings.": "phân công, theo dõi tiến độ, tổ chức họp định kỳ.", "Agile changes:": "Linh hoạt xử lý:", "reworked plan and content when things shifted.": "điều chỉnh kế hoạch và nội dung kịp thời khi tình hình thay đổi.", "Facebook reach & engagement": "lượt tiếp cận & tương tác Facebook", "participants": "người tham gia", "Project 05 · Scriptwriter & VJ": "Dự án 05 · Biên kịch & VJ", "A TikTok channel reviewing places to eat and promoting brands large and small in Quy Nhơn.": "Kênh TikTok review quán ăn và quảng bá các thương hiệu lớn nhỏ tại Quy Nhơn.", "Scripts for 3 videos:": "Kịch bản cho 3 video:", "built on platform trends — sounds, formats, openers — to hook viewers fast.": "bắt trend của nền tảng — âm thanh, định dạng, câu mở đầu — để giữ chân người xem ngay từ giây đầu.", "On-screen VJ:": "VJ dẫn dắt:", "hosted the videos with a friendly, relatable tone.": "dẫn video với giọng điệu gần gũi, dễ thương.", "views across 3 videos": "lượt xem trên 3 video", "videos scripted & hosted": "video tự viết & dẫn", "The channel · 3 videos": "Kênh · 3 video", "Black Friday brownie, 30% off": "Brownie Black Friday, giảm 30%", "Top video": "Video nổi bật", "Jollibee 7-item combo for 99K": "Combo Jollibee 7 món chỉ 99K", "Hot chè & soy milk combo from 8K": "Combo chè nóng & sữa đậu nành chỉ từ 8K", "Scripted & hosted by me · click a video to enlarge": "Mình viết kịch bản & dẫn · bấm vào video để xem lớn", "In the field · 07": "Hiện trường · 07", "Project 06 · Admissions Collaborator": "Dự án 06 · Cộng tác viên tuyển sinh", "FPT University · 02/2023 – 03/2024": "Đại học FPT · 02/2023 – 03/2024", "Social media · events · school visits": "Mạng xã hội · sự kiện · tư vấn tại trường", "FPT University needed to reach and attract potential students in admissions season; I worked on prospecting and welcoming candidates.": "Mùa tuyển sinh, Đại học FPT cần tiếp cận và thu hút học sinh tiềm năng; mình phụ trách tìm kiếm và đón tiếp thí sinh.", "Prospecting:": "Tìm kiếm thí sinh:", "found and screened students via social media, schools, events and consulting.": "tiếp cận và sàng lọc học sinh qua mạng xã hội, trường học, sự kiện và tư vấn.", "School roadshows:": "Roadshow tại trường:", "presented at high schools in nearby provinces and collected student data.": "thuyết trình tại các trường THPT ở các tỉnh lân cận và thu thập dữ liệu học sinh.", "Open Day guide:": "Hướng dẫn Open Day:", "welcomed students, led tours, answered questions.": "đón tiếp, dẫn tham quan campus và giải đáp thắc mắc.", "Large-scale ops:": "Vận hành quy mô lớn:", "3,000+ visitors a week for two months, flowing smoothly.": "hơn 3.000 lượt khách mỗi tuần trong suốt hai tháng, vận hành trơn tru.", "visitors a week": "lượt khách mỗi tuần", "2 months": "2 tháng", "of Open Days": "Open Day liên tục", "award": "giải thưởng", "Champion": "Quán quân", "Hue University of Economics · IMC competition": "Trường Đại học Kinh tế Huế · Cuộc thi IMC", "IMC plan for An Nhiên Garden, a premium vegetarian restaurant: raise awareness among Gen Z and spark love for the homeland around National Day (2/9) and Mid-Autumn. I owned the whole process:": "Kế hoạch IMC cho An Nhiên Garden, nhà hàng chay cao cấp: tăng nhận biết trong nhóm Gen Z và khơi gợi tình yêu quê hương dịp Quốc khánh 2/9 và Trung thu. Mình đảm nhận toàn bộ quy trình:", "— industry, Gen Z, competitors and brand with 4Ps, Porter's Five Forces, SWOT.": "— ngành, Gen Z, đối thủ và thương hiệu qua 4P, 5 áp lực cạnh tranh của Porter, SWOT.", "Survey of 105 people": "Khảo sát 105 người", "to define the target audience.": "để xác định khách hàng mục tiêu.", "Persona & insight": "Persona & insight", "on Truth – Tension – Motivation.": "theo mô hình Truth – Tension – Motivation.", "“Ăn có Gu – Sống có Gốc”, tagline and key message.": "“Ăn có Gu – Sống có Gốc”, tagline và thông điệp chủ đạo.", "3-phase IMC plan": "Kế hoạch IMC 3 giai đoạn", "— Trigger → Engagement → Amplify, online and offline.": "— Trigger → Engagement → Amplify, kết hợp online và offline.", "Campaign products": "Sản phẩm chiến dịch", "— special menu, branded gift set, KOL/KOC plan.": "— thực đơn đặc biệt, set quà mang dấu ấn thương hiệu, kế hoạch KOL/KOC.", "KPIs, 3×3 risk matrix": "KPI, ma trận rủi ro 3×3", "and a 589.8M VND budget.": "và ngân sách 589,8 triệu đồng.", "Final pitch": "Thuyết trình chung kết", "to the judges.": "trước ban giám khảo.", "people surveyed": "người được khảo sát", "campaign phases": "giai đoạn chiến dịch", "Strategic planning · Market research · Consumer insight · Ideation · IMC · Risk & budget · Presentation": "Hoạch định chiến lược · Nghiên cứu thị trường · Insight người tiêu dùng · Lên ý tưởng · IMC · Rủi ro & ngân sách · Thuyết trình", "Award moment": "Khoảnh khắc nhận giải", "1st": "#1", "The film": "Bộ phim", "Most favorite": "Được yêu thích", "Short film": "Phim ngắn", "Most Favorite Short Film": "Phim ngắn được yêu thích nhất", "5 Minutes Short Film Festival · Season 2 · FPT University · Diamond sponsor Sony": "Liên hoan phim ngắn 5 Minutes · Mùa 2 · Đại học FPT · Nhà tài trợ Kim cương Sony", "“This is not my mother” — a short film by our team, Song Song. It was named the festival’s Most Favorite Short Film and made the Top 15.": "Phim ngắn của nhóm Song Song, giành giải Phim ngắn được yêu thích nhất và lọt Top 15 của liên hoan.", "Script": "Kịch bản", "— co-developed the story and script.": "— cùng phát triển câu chuyện và kịch bản.", "Production logistics": "Hậu cần sản xuất", "— handled logistics for the shoot.": "— lo phần hậu cần cho buổi quay.", "films of the festival": "phim của liên hoan", "1.5M VND": "1,5 triệu đồng", "award prize": "tiền thưởng", "release date": "ngày ra mắt", "Storytelling · Scriptwriting · Production · Teamwork": "Kể chuyện · Viết kịch bản · Sản xuất · Làm việc nhóm", "Thanks for scrolling — now": "Cảm ơn bạn đã xem đến đây — giờ thì", "Let's work": "Cùng làm việc", "together": "với nhau nhé", "Phone": "Điện thoại", "Based": "Nơi sống", "Ho Chi Minh City, Viet Nam": "TP. Hồ Chí Minh, Việt Nam", "Copy": "Sao chép", "Le Quang Huy": "Lê Quang Huy", "Le Quang Huy · Portfolio 2026": "Lê Quang Huy · Portfolio 2026", "Back to top ↑": "Về đầu trang ↑", "Tip: press": "Mẹo: nhấn", "to jump between pages": "để chuyển trang", "Sony Digital Imaging · Full-year social campaign proposal · 04/2026": "Sony Digital Imaging · Đề xuất chiến dịch social cả năm · 04/2026", "Sony Digital Imaging · Consumer truth from in-depth interviews & social observation": "Sony Digital Imaging · Consumer truth từ phỏng vấn sâu & quan sát mạng xã hội", "Sony Personal Entertainment · Audience persona built on GWI data & social listening": "Sony Personal Entertainment · Persona khách hàng xây dựng từ dữ liệu GWI & social listening", "Prudential · User segmentation · three breadwinner segments": "Prudential · Phân khúc người dùng · ba nhóm trụ cột gia đình", "Aristino · Campaign framework · 3 phases from awareness to conversion": "Aristino · Khung chiến dịch · 3 giai đoạn từ nhận biết đến chuyển đổi", "Trend research · Sub-trend: curation of exquisite experiences": "Nghiên cứu xu hướng · Sub-trend: tuyển chọn những trải nghiệm tinh tế", "Sony Personal Entertainment · PE Social FY2026 proposal · 04/2026": "Sony Personal Entertainment · Đề xuất PE Social FY2026 · 04/2026", "Prudential · PRUServices creative ideas · 04/2026": "Prudential · Ý tưởng sáng tạo PRUServices · 04/2026", "Aristino · Summer campaign proposal · 03/2026": "Aristino · Đề xuất chiến dịch mùa hè · 03/2026", "Häfele · IMC 2026 proposal · 03/2026": "Häfele · Đề xuất IMC 2026 · 03/2026", "Vietinbank pitch · competitor comms review (ACB, phase by phase)": "Pitch Vietinbank · phân tích truyền thông đối thủ (ACB, theo từng giai đoạn)", "On board for the A50 flag-flying flight training": "Trên trực thăng trong buổi bay tập kéo cờ A50", "Reel · La Cà Phố: exploring Dinh Xã Tây (City Hall)": "Reel · La Cà Phố: khám phá Dinh Xã Tây (Trụ sở UBND TP)", "Report · TOD: opportunities and challenges for Ho Chi Minh City": "Phóng sự · TOD: cơ hội và thách thức cho TP. Hồ Chí Minh", "Script · La Cà Phố – War Remnants Museum, co-written with Dũng Lê (p.1)": "Kịch bản · La Cà Phố – Bảo tàng Chứng tích Chiến tranh, đồng viết cùng Dũng Lê (tr.1)", "Script · La Cà Phố – War Remnants Museum, shot-by-shot rundown (p.2)": "Kịch bản · La Cà Phố – Bảo tàng Chứng tích Chiến tranh, phân cảnh chi tiết (tr.2)", "Filming from the cockpit": "Ghi hình từ buồng lái", "Livestream poster · flag-flying flight training, HTV Chuyên Đề": "Poster livestream · bay tập kéo cờ, HTV Chuyên Đề", "Livestream poster · Humanitarian Month 2025 launch": "Poster livestream · Lễ phát động Tháng Nhân đạo 2025", "Press interview with the HTV crew": "Phỏng vấn báo chí cùng ekip HTV", "Studio talk show · “50 năm Khát vọng mùa xuân”": "Talk show trường quay · “50 năm Khát vọng mùa xuân”", "Weekly content calendar for HTV's channels": "Content calendar hằng tuần cho các kênh HTV", "On the go with HTV gear": "Lên đường cùng thiết bị HTV", "Recap post · 171 registrations, 548 athletes": "Bài tổng kết · 171 lượt đăng ký, 548 vận động viên", "Prize pool post · 76 million VND": "Bài giải thưởng · 76 triệu đồng", "Competition schedule post": "Bài lịch thi đấu", "Vovinam match in action": "Trận đấu Vovinam", "Opening ceremony line-up": "Đội hình lễ khai mạc", "Team photo at the football pitch": "Ảnh đội bóng tại sân", "Women’s handball match": "Trận bóng sọt nữ", "Trophies & medals for the award ceremony": "Cúp và huy chương cho lễ trao giải", "Countdown post · “2 days left” before registration closes": "Bài đếm ngược · “còn 2 ngày” trước khi đóng đơn", "Rules post": "Bài điều lệ", "Sport intro post · Soccer": "Bài giới thiệu môn · Bóng đá", "Sport intro post · Vovinam": "Bài giới thiệu môn · Vovinam", "Sport intro post · Women’s handball": "Bài giới thiệu môn · Bóng sọt nữ", "Match-day post · Football final": "Bài ngày thi đấu · Chung kết bóng đá", "Open Day welcome desk · the admissions team & mascots": "Bàn đón tiếp Open Day · đội tuyển sinh & linh vật", "School roadshow · signing up students at a high school": "Roadshow tại trường · đăng ký thông tin học sinh THPT", "Campus tour with a visiting high-school group": "Dẫn đoàn học sinh THPT tham quan campus", "Open Day hands-on class · Artificial Intelligence": "Lớp học trải nghiệm Open Day · Trí tuệ nhân tạo", "Roadshow Q&A with high-school students": "Hỏi đáp cùng học sinh tại roadshow", "Club booth · photography experience": "Gian hàng CLB · trải nghiệm nhiếp ảnh", "Official poster · “Đây không phải mẹ tôi” · released 24.10.2023": "Poster chính thức · “Đây không phải mẹ tôi” · ra mắt 24.10.2023", "Most Favorite Short Film · 1,500,000 VND, plus the Top 15 certificate": "Phim ngắn được yêu thích nhất · 1.500.000 đồng, kèm chứng nhận Top 15", "Champion · Hue Young Creatory final, on stage with the jury": "Quán quân · Chung kết Hue Young Creatory, trên sân khấu cùng ban giám khảo", "IMC plan deck · An Nhiên Garden, “Ăn có Gu – Sống có Gốc”": "Deck kế hoạch IMC · An Nhiên Garden, “Ăn có Gu – Sống có Gốc”", "Key visual": "Key visual", "Key visual · “Thức quà cảng thị”": "Key visual · “Thức quà cảng thị”", "Email copied — talk soon!": "Đã sao chép email — hẹn sớm gặp bạn!", "Copied ✓": "Đã chép ✓"},TT={"intro": ["đôi nét", "Về mình"], "education": ["hành trình", "Học vấn"], "skills": ["chuyên môn", "Mình làm gì?"], "work": ["chặng đường", "Kinh nghiệm"], "awards": ["giải thưởng", "Quán quân"], "shortfilm": ["giải thưởng", "Phim ngắn"], "admissions": ["tiếp cận", "Tuyển sinh"]};const O=new WeakMap();let L="en",busy=false;
+const skip=n=>{const p=n.parentElement;return !p||p.closest("script,style,svg,.tt,.lang,[data-noi18n]")};
+const one=n=>{if(skip(n))return;if(!O.has(n))O.set(n,n.nodeValue);const o=O.get(n),k=o.trim();if(!k)return;const v=L==="vi"&&VI[k]!=null?o.replace(k,VI[k]):o;if(n.nodeValue!==v)n.nodeValue=v};
+const walk=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())one(n)};
+const heads=()=>secs.forEach(sec=>{const t=TT[sec.id],h=sec.querySelector(".tt");if(!h)return;const i=h.querySelector("i"),b=h.querySelector("b");
+ [[i,0],[b,1]].forEach(([el,k])=>{if(!el)return;const tn=[...el.childNodes].find(x=>x.nodeType===3&&x.nodeValue.trim());if(!tn)return;if(!O.has(tn))O.set(tn,tn.nodeValue);const o=O.get(tn);
+  tn.nodeValue=L==="vi"?(t?t[k]:(VI[o.trim()]??o)):o})});
+const set=lang=>{L=lang;busy=true;document.documentElement.lang=lang;walk(document.body);heads();mo.takeRecords();busy=false;
+ $("en").setAttribute("aria-pressed",lang==="en");$("vi").setAttribute("aria-pressed",lang==="vi");try{localStorage.setItem("lqh-lang",lang)}catch(e){}
+ dispatchEvent(new Event("resize"))};
+const mo=new MutationObserver(ms=>{if(busy||L==="en")return;busy=true;ms.forEach(m=>{if(m.type==="characterData"){O.delete(m.target);one(m.target)}else m.addedNodes.forEach(n=>{if(n.nodeType===3)one(n);else if(n.nodeType===1)walk(n)})});busy=false})
+ ;mo.observe(document.body,{subtree:true,childList:true,characterData:true});
+$("en").addEventListener("click",()=>set("en"));$("vi").addEventListener("click",()=>set("vi"));
+let init="en";try{const q=new URLSearchParams(location.search).get("lang");init=q==="vi"||q==="en"?q:(localStorage.getItem("lqh-lang")||"en")}catch(e){}
+if(init==="vi")set("vi");})();
+</script>
+</body>
+</html>
